@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product (6 Distinct Merchandise Goods) — 越南越愛 · 11320614 范茹瓊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header" id="top" data-active-page="product"></header>
+
+  <main class="js-state-scope state-mode-default">
+    <section class="merch-shop-section" style="padding-top:48px;">
+      <div class="container">
+        <h1 class="section-heading pink">MERCHANDISE SHOP · 6 DISTINCT COLLECTIBLE GOODS</h1>
+
+        <div class="shop-filter-bar" role="radiogroup" aria-label="Product Category Filter">
+          <input type="radio" name="shopCategoryFilter" id="prod-cat-all" value="all" class="sr-radio-input" checked />
+          <label for="prod-cat-all" class="shop-filter-label">All 6 Goods</label>
+
+          <input type="radio" name="shopCategoryFilter" id="prod-cat-keychain" value="keychain" class="sr-radio-input" />
+          <label for="prod-cat-keychain" class="shop-filter-label">01 · Keychain &amp; Charm</label>
+
+          <input type="radio" name="shopCategoryFilter" id="prod-cat-tote" value="tote" class="sr-radio-input" />
+          <label for="prod-cat-tote" class="shop-filter-label">02 · Tote</label>
+
+          <input type="radio" name="shopCategoryFilter" id="prod-cat-tshirt" value="tshirt" class="sr-radio-input" />
+          <label for="prod-cat-tshirt" class="shop-filter-label">03 · T-shirt</label>
+
+          <input type="radio" name="shopCategoryFilter" id="prod-cat-badana" value="badana" class="sr-radio-input" />
+          <label for="prod-cat-badana" class="shop-filter-label">04 · Badana &amp; Stickers</label>
+        </div>
+
+        <!-- Reusable 6 Distinct Merchandise Grid (injected by script.js) -->
+        <div class="merch-grid-3x2" id="jsMerchGrid6"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer-dark" data-shared-footer="true"></footer>
+  <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card-box">
+      <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
+      <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
+        <select class="form-input-field" aria-label="Region">
+          <option value="tw">臺灣 (Taiwan)</option>
+          <option value="hk">中國香港 (Hong Kong)</option>
+          <option value="vn">Việt Nam (Vietnam)</option>
+        </select>
+        <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text">Continue</span>
+          <span class="err-text">⚠ Invalid</span>
+        </button>
+      </form>
+      <p style="font-size:12px;color:#888888;margin:18px 0 12px;">—— Join with ——</p>
+      <div style="display:flex;justify-content:center;gap:16px;margin-bottom:16px;">
+        <button type="button" class="btn-pill btn-mint" style="min-width:72px;height:36px;">LINE</button>
+        <button type="button" class="btn-pill btn-pink" style="min-width:72px;height:36px;">Google</button>
+        <button type="button" class="btn-pill btn-yellow" style="min-width:72px;height:36px;">Apple</button>
+      </div>
+      <label style="font-size:11.5px;color:#888888;display:flex;align-items:center;justify-content:center;gap:6px;">
+        <input type="checkbox" checked /> By checking, you agree to our Terms of Service &amp; Privacy Policy
+      </label>
+    </div>
+  </div>
+  <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./script.js"></script>
+</body>
+</html>

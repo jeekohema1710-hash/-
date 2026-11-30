@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>越南越愛 · Zodiac IP Universe — 11320614 范茹瓊 期末作業</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Overlapped 2-Frame Dancing Mouse GIF Animation Loading Screen -->
+  <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">
+    <div class="loading-mice-stage">
+      <img src="./img/loading_mouse_1.png" alt="Dancing Mouse Tý Frame 1" class="mouse-frame-layer frame-1" />
+      <img src="./img/loading_mouse_2.png" alt="Dancing Mouse Tý Frame 2" class="mouse-frame-layer frame-2" />
+    </div>
+    <p class="loading-caption">越南越愛 · Loading Zodiac IP Universe...</p>
+    <div class="loading-bar-wrap"><div class="loading-bar-inner"></div></div>
+  </div>
+
+  <!-- Shared Sticky Header (injected by script.js) -->
+  <header class="site-header" id="top" data-active-page="home"></header>
+
+  <main class="js-state-scope state-mode-default">
+    <!-- 1. Hero Carousel Slide 01 -->
+    <section class="hero-carousel-section" id="new">
+      <div class="hero-slide-item">
+        <img src="./img/hero_carousel_slide1.png" alt="越南越愛 Hero Carousel Slide 01 — Sunglasses Ox &amp; Rat" />
+      </div>
+      <button type="button" class="carousel-nav-btn prev" aria-label="Previous Slide">‹</button>
+      <button type="button" class="carousel-nav-btn next" aria-label="Next Slide">›</button>
+      <div class="carousel-dots-row" aria-label="Carousel Pagination">
+        <button type="button" class="carousel-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="carousel-dot" aria-label="Slide 2"></button>
+        <button type="button" class="carousel-dot" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- 2. ZODIAC IP UNIVERSITY -->
+    <section class="zodiac-university-section" id="story-preview">
+      <div class="container">
+        <h2 class="section-heading teal">ZODIAC IP UNIVERSITY</h2>
+        <div class="zodiac-uni-grid">
+          <div class="zodiac-keychains-showcase">
+            <img src="./img/merch_keychains_6.png" alt="6-Character Acrylic Keychain Collection (Transparent PNG)" />
+          </div>
+          <div class="zodiac-uni-text">
+            <p>
+              <strong>越南越愛</strong> is a creative project and cultural IP brand born from a deep love for Vietnamese heritage blended with contemporary design thinking. Rooted in fine arts research, 3D character design, and the historical reconstruction of traditional Vietnamese attire (<em>Cổ phục Việt Nam</em>) across the Lý, Trần, Hậu Lê, and Nguyễn dynasties—such as <em>Áo Tấc</em>, <em>Áo Giao Lĩnh</em>, and <em>Áo Nhật Bình</em>—the project brings traditional Vietnamese garments out of academic texts, reimagining them into vivid, relatable creations for younger audiences.
+            </p>
+            <a href="./story.html" class="btn-pill btn-mint">
+              <span class="norm-text">Explore Story →</span>
+              <span class="err-text">⚠ Invalid</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CHARACTER INTRODUCE (RAT · OX · CAT/SECRET) -->
+    <section class="character-wave-section" id="character-introduce">
+      <div class="wave-divider-top" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0,0 L1440,0 L1440,25 C1200,75 920,-15 620,35 C340,78 140,20 0,5 L0,0 Z"></path></svg>
+      </div>
+
+      <div class="floating-star-cluster top-right" aria-hidden="true">
+        <svg width="160" height="130" viewBox="0 0 220 180">
+          <path d="M145 35 L163 72 L204 83 L174 114 L180 155 L142 136 L104 155 L110 114 L80 83 L121 72 Z" fill="#FFE3BC" transform="rotate(12 145 95)"/>
+          <path d="M55 15 L63 32 L81 37 L68 51 L71 69 L54 61 L37 69 L40 51 L27 37 L45 32 Z" fill="#FFA6C6" transform="rotate(-14 55 42)"/>
+          <path d="M188 12 L193 22 L204 25 L196 34 L198 45 L188 40 L178 45 L180 34 L172 25 L183 22 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <h2 class="section-heading white">CHARACTER INTRODUCE</h2>
+
+        <!-- Video 3: Custom Radio + Label Binding for 5 Component States -->
+        <div class="state-switcher-bar" role="radiogroup" aria-label="Component State Switcher">
+          <span class="state-switcher-label">✦ Component States:</span>
+          <input type="radio" name="compStateRadio" id="radio-st-default" value="default" class="sr-radio-input" checked />
+          <label for="radio-st-default" class="custom-radio-pill">1. Default</label>
+
+          <input type="radio" name="compStateRadio" id="radio-st-hover" value="hover" class="sr-radio-input" />
+          <label for="radio-st-hover" class="custom-radio-pill">2. Hover (Rotate Star &amp; Zoom)</label>
+
+          <input type="radio" name="compStateRadio" id="radio-st-focus" value="focus" class="sr-radio-input" />
+          <label for="radio-st-focus" class="custom-radio-pill">3. Focus / Active (Dashed)</label>
+
+          <input type="radio" name="compStateRadio" id="radio-st-disabled" value="disabled" class="sr-radio-input" />
+          <label for="radio-st-disabled" class="custom-radio-pill">4. Disabled</label>
+
+          <input type="radio" name="compStateRadio" id="radio-st-error" value="error" class="sr-radio-input" />
+          <label for="radio-st-error" class="custom-radio-pill">5. Error (⚠ Invalid)</label>
+        </div>
+
+        <!-- Reusable Character Cards Grid (RAT -> rat.html, OX -> ox.html, CAT -> Secret Mouse Silhouette) -->
+        <div class="character-cards-grid" id="jsCharacterCardsGrid"></div>
+      </div>
+
+      <div class="floating-star-cluster bottom-left" aria-hidden="true">
+        <svg width="130" height="110" viewBox="0 0 180 150">
+          <path d="M95 35 L110 66 L144 75 L119 101 L124 136 L93 120 L62 136 L67 101 L42 75 L76 66 Z" fill="#FFE3BC" transform="rotate(-12 95 85)"/>
+          <path d="M35 12 L42 25 L56 29 L46 40 L48 54 L35 47 L22 54 L24 40 L14 29 L28 25 Z" fill="#FFA6C6"/>
+        </svg>
+      </div>
+
+      <div class="wave-divider-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0,70 L1440,70 L1440,35 C1180,-10 880,75 540,25 C280,-10 110,35 0,55 L0,70 Z"></path></svg>
+      </div>
+    </section>
+
+    <!-- 4. MERCHANDISE SHOP (6 Distinct Merchandise Items on Tilted Stars) -->
+    <section class="merch-shop-section" id="merchandise-shop">
+      <div class="container">
+        <h2 class="section-heading pink">MERCHANDISE SHOP</h2>
+
+        <div class="shop-filter-bar" role="radiogroup" aria-label="Filter Merchandise">
+          <input type="radio" name="shopCategoryFilter" id="home-cat-all" value="all" class="sr-radio-input" checked />
+          <label for="home-cat-all" class="shop-filter-label">All 6 Goods</label>
+
+          <input type="radio" name="shopCategoryFilter" id="home-cat-keychain" value="keychain" class="sr-radio-input" />
+          <label for="home-cat-keychain" class="shop-filter-label">Keychain &amp; Charm</label>
+
+          <input type="radio" name="shopCategoryFilter" id="home-cat-tote" value="tote" class="sr-radio-input" />
+          <label for="home-cat-tote" class="shop-filter-label">Tote</label>
+
+          <input type="radio" name="shopCategoryFilter" id="home-cat-tshirt" value="tshirt" class="sr-radio-input" />
+          <label for="home-cat-tshirt" class="shop-filter-label">T-shirt</label>
+
+          <input type="radio" name="shopCategoryFilter" id="home-cat-badana" value="badana" class="sr-radio-input" />
+          <label for="home-cat-badana" class="shop-filter-label">Badana &amp; Stickers</label>
+        </div>
+
+        <!-- Reusable 6 Distinct Merchandise Grid (injected by script.js) -->
+        <div class="merch-grid-3x2" id="jsMerchGrid6"></div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT US -->
+    <section class="contact-us-section" id="contact">
+      <div class="container">
+        <h2 class="section-heading pink">CONTACT US</h2>
+        <div class="contact-grid-two-col">
+          <form class="contact-form-card" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to 11320614@art365.ntua.edu.tw');">
+            <input type="text" class="form-input-field" placeholder="Your Name" required aria-label="Your Name" />
+            <input type="email" class="form-input-field" placeholder="Email Address" required aria-label="Email Address" />
+            <textarea class="form-textarea-field" placeholder="Tell us about your project, licensing inquiry, or idea..." required aria-label="Message"></textarea>
+            <button type="submit" class="btn-pill btn-pink btn-send-msg">
+              <span class="norm-text">Send Message</span>
+              <span class="err-text">⚠ Invalid</span>
+            </button>
+          </form>
+
+          <div class="contact-info-stack">
+            <div class="contact-info-pill-card">
+              <span class="info-dot mint"></span>
+              <div class="info-card-body"><h4>Live Studio Hours</h4><p>Monday – Sunday, 09:00 AM – 10:00 PM</p></div>
+            </div>
+            <div class="contact-info-pill-card">
+              <span class="info-dot pink"></span>
+              <div class="info-card-body"><h4>Direct Email</h4><p>11320614@art365.ntua.edu.tw</p></div>
+            </div>
+            <div class="contact-info-pill-card">
+              <span class="info-dot yellow"></span>
+              <div class="info-card-body"><h4>Social &amp; Portfolio</h4><p>Instagram · Behance · Facebook (@jeepham)</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PARTNER LOGOS ROW -->
+    <section class="partners-strip-section" aria-label="Selected Brand Collaborations">
+      <div class="container">
+        <div class="partners-logos-flex">
+          <img src="./img/partner_1.png" alt="Lenovo" class="partner-logo-item" />
+          <img src="./img/partner_2.png" alt="Samsung" class="partner-logo-item" />
+          <img src="./img/partner_3.png" alt="Viettel Money" class="partner-logo-item" />
+          <img src="./img/partner_4.png" alt="VNG Games" class="partner-logo-item" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer-dark" data-shared-footer="true"></footer>
+  <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card-box">
+      <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
+      <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
+        <select class="form-input-field" aria-label="Region">
+          <option value="tw">臺灣 (Taiwan)</option>
+          <option value="hk">中國香港 (Hong Kong)</option>
+          <option value="vn">Việt Nam (Vietnam)</option>
+        </select>
+        <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text">Continue</span>
+          <span class="err-text">⚠ Invalid</span>
+        </button>
+      </form>
+      <p style="font-size:12px;color:#888888;margin:18px 0 12px;">—— Join with ——</p>
+      <div style="display:flex;justify-content:center;gap:16px;margin-bottom:16px;">
+        <button type="button" class="btn-pill btn-mint" style="min-width:72px;height:36px;">LINE</button>
+        <button type="button" class="btn-pill btn-pink" style="min-width:72px;height:36px;">Google</button>
+        <button type="button" class="btn-pill btn-yellow" style="min-width:72px;height:36px;">Apple</button>
+      </div>
+      <label style="font-size:11.5px;color:#888888;display:flex;align-items:center;justify-content:center;gap:6px;">
+        <input type="checkbox" checked /> By checking, you agree to our Terms of Service &amp; Privacy Policy
+      </label>
+    </div>
+  </div>
+  <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./script.js"></script>
+</body>
+</html>
