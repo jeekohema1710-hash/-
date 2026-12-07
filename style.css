@@ -517,3 +517,118 @@ a { color: inherit; text-decoration: none; }
   .section-heading { font-size: 1.75rem; }
   .back-to-top-fab { left: calc(100vw - 64px); bottom: 16px; }
 }
+
+
+/* ==================== FLOATING AUDIO & SUBLIMINAL FOCUS DOCK ==================== */
+.vnvy-audio-dock {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid var(--pink);
+  box-shadow: 0 8px 24px rgba(240, 111, 160, 0.18);
+  font-family: var(--font-sans);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.vnvy-audio-dock:hover {
+  box-shadow: 0 10px 28px rgba(240, 111, 160, 0.28);
+  transform: translateY(-2px);
+}
+.vnvy-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--pink-focus-bg);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.vnvy-audio-btn:hover {
+  border-color: var(--pink-deep);
+}
+.vnvy-audio-btn:active {
+  transform: scale(0.95);
+}
+.vnvy-bgm-btn.is-playing {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color: #FFFFFF;
+}
+.vnvy-sfx-btn {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+  background: var(--mint-focus-bg);
+  font-size: 15px;
+}
+.vnvy-sfx-btn.is-muted {
+  background: var(--disabled-bg);
+  opacity: 0.72;
+}
+.vnvy-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+.vnvy-eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pink-deep);
+  transition: height 0.2s ease;
+}
+.vnvy-bgm-btn.is-playing .vnvy-eq i {
+  background: #FFFFFF;
+  animation: vnvyEqPulse 0.9s ease-in-out infinite;
+}
+.vnvy-bgm-btn.is-playing .vnvy-eq i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.vnvy-bgm-btn.is-playing .vnvy-eq i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes vnvyEqPulse {
+  0%, 100% { height: 4px; }
+  50% { height: 13px; }
+}
+.vnvy-vol-wrap {
+  width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  transition: width 0.28s ease;
+}
+.vnvy-audio-dock:hover .vnvy-vol-wrap,
+.vnvy-audio-dock:focus-within .vnvy-vol-wrap {
+  width: 72px;
+}
+.vnvy-vol-slider {
+  width: 68px;
+  accent-color: var(--pink-deep);
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .vnvy-audio-dock {
+    left: 14px;
+    bottom: 16px;
+    padding: 5px 8px;
+  }
+  .vnvy-bgm-label {
+    font-size: 12px;
+  }
+}
