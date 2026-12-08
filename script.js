@@ -119,7 +119,7 @@ function renderSiteHeader(activePage) {
         </svg>
       </div>
       <a href="./index.html" class="brand-logo-link" aria-label="越南越愛 Home">
-        <img src="./img/logo_vietnam.png" alt="越南越愛 Logo" class="brand-logo-img" />
+        <img src="./img/logo_vietnam.svg" alt="越南越愛 Logo" class="brand-logo-img" />
       </a>
       <div class="utility-icons">
         <a href="./contact.html" class="util-icon-btn" title="Customer Support" aria-label="Customer Support">

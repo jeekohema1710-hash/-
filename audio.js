@@ -4,8 +4,8 @@
       AudioBuffer — polyphonic, zero latency, NEVER interrupts BGM!)
    2) Unified Web Audio Mixer Bus (BGM + SFX mixed smoothly in one stream
       so clicking never ducks, clips, or cuts out the background music)
-   3) Ultra-Soft Studio Piano Focus BGM:
-      "Evening Fall - Piano" Kevin MacLeod (incompetech.com)
+   3) Light Playful Studio BGM:
+      "Quirky Dog" Kevin MacLeod (incompetech.com)
       Licensed under Creative Commons: By Attribution 4.0 License
       http://creativecommons.org/licenses/by/4.0/
    ========================================================================== */
@@ -125,13 +125,6 @@
     src.start(0);
   }
 
-  function playHoverSound() {
-    const nowMs = performance.now();
-    if (nowMs - state.lastHoverAt < 75) return;
-    state.lastHoverAt = nowMs;
-    triggerClickSample(0.04, 1.35);
-  }
-
   function playClickSound(isInteractive) {
     triggerClickSample(isInteractive ? 0.13 : 0.075, isInteractive ? 1.02 : 0.96);
   }
@@ -145,9 +138,9 @@
     triggerClickSample(isBigKey ? 0.11 : 0.085, (isBigKey ? 0.88 : 0.98) * jitter);
   }
 
-  /* -------------------- Soft Piano Focus BGM Controller -------------------- */
+  /* -------------------- Light Playful BGM Controller -------------------- */
   function createBgmElement() {
-    const audio = new Audio("./audio/bgm-chill-focus.mp3?v=2");
+    const audio = new Audio("./audio/bgm-chill-focus.mp3?v=3");
     audio.loop = true;
     audio.preload = "auto";
     audio.crossOrigin = "anonymous";
@@ -297,14 +290,14 @@
     dock.setAttribute("aria-label", "Audio & Chill Focus Player");
 
     dock.innerHTML = `
-      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Soft Focus — Evening Fall (Piano) by Kevin MacLeod (incompetech.com, CC BY 4.0)">
+      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Chill Focus — Quirky Dog by Kevin MacLeod (incompetech.com, CC BY 4.0)">
         <span class="vnvy-eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="vnvy-bgm-label">▶ Chill Focus</span>
       </button>
       <div class="vnvy-vol-wrap" title="Background Music Volume">
         <input type="range" id="vnvyVolSlider" class="vnvy-vol-slider" min="0" max="100" value="${Math.round(state.bgmVolume * 100)}" aria-label="Music Volume" />
       </div>
-      <button type="button" class="vnvy-audio-btn vnvy-sfx-btn" id="vnvySfxBtn" title="Toggle Mouse Click, Hover & Keypress SFX" aria-label="Toggle Mouse Click, Hover & Keypress SFX">
+      <button type="button" class="vnvy-audio-btn vnvy-sfx-btn" id="vnvySfxBtn" title="Toggle Mouse Click & Keypress SFX" aria-label="Toggle Mouse Click & Keypress SFX">
         <span id="vnvySfxIcon">🔊</span>
       </button>
     `;
@@ -366,24 +359,7 @@
     window.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
     window.addEventListener("keydown", unlockOnce, { once: true, passive: true });
 
-    // Subtle hover tick on interactive elements
-    document.addEventListener(
-      "mouseover",
-      (e) => {
-        const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
-        if (!target) {
-          state.lastHoverEl = null;
-          return;
-        }
-        if (target !== state.lastHoverEl) {
-          state.lastHoverEl = target;
-          playHoverSound();
-        }
-      },
-      { passive: true }
-    );
-
-    // Real mouse-click sample on pointerdown
+    // Real mouse-click sample on pointerdown (hover sound removed per user request)
     document.addEventListener(
       "pointerdown",
       (e) => {
