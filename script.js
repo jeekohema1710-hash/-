@@ -9,7 +9,7 @@
 const STAR_SVG_PATH = "M100 10 L132 56 L186 73 L152 118 L153 174 L100 156 L47 174 L48 118 L14 73 L68 56 Z";
 
 const STAR_FILL = {
-  pink: "#FF9DC1",
+  pink: "#FFC2D8",
   yellow: "#FFE3BC",
   mint: "#7BD5DB"
 };
@@ -131,10 +131,10 @@ function renderSiteHeader(activePage) {
         <a href="./product.html" class="util-icon-btn" title="Wishlist" aria-label="Wishlist">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </a>
-        <a href="./product.html" class="util-icon-btn" title="Shopping Bag" aria-label="Shopping Bag">
+        <button type="button" class="util-icon-btn js-open-cart" title="Shopping Cart" aria-label="Open Shopping Cart">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="cart-badge" id="cartCountBadge">2</span>
-        </a>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
       </div>
     </div>
 
@@ -165,7 +165,7 @@ function renderSiteHeader(activePage) {
         <a href="./artist.html" class="nav-link-item ${isAct("artist")}">Artist <span class="nav-chev">▾</span></a>
         <div class="nav-dropdown-panel">
           <a href="./artist.html#cv">CV</a>
-          <a href="./artist.html#portfolio">Portfolio 2024</a>
+          <a href="./artist.html#portfolio">Portfolio</a>
         </div>
       </div>
       <div class="nav-item-wrap">
@@ -261,8 +261,8 @@ function renderMerchGrid(container) {
       <h3 class="shop-meta-title">${m.title}</h3>
       <div class="shop-price-action-row">
         <span class="shop-price-tag">${m.price}</span>
-        <button type="button" class="btn-pill btn-${m.theme} shop-pick-btn">
-          <span class="norm-text">Pick Now</span>
+        <button type="button" class="btn-pill btn-${m.theme} shop-pick-btn" data-merch-id="${m.id}">
+          <span class="norm-text">Add to Cart</span>
           <span class="err-text">⚠ Invalid</span>
         </button>
       </div>
@@ -306,13 +306,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btn.classList.contains("shop-pick-btn")) {
       e.preventDefault();
-      const badge = document.getElementById("cartCountBadge");
-      if (badge) {
-        const cur = parseInt(badge.textContent || "2", 10);
-        badge.textContent = btn.classList.contains("is-clicked") ? String(cur + 1) : String(Math.max(0, cur - 1));
+      const merchId = btn.getAttribute("data-merch-id");
+      const item = MERCH_ITEMS_DATA.find((x) => x.id === merchId);
+      if (item) {
+        addToCart(item);
+        const norm = btn.querySelector(".norm-text");
+        if (norm) {
+          norm.textContent = "✓ Added";
+          btn.classList.add("is-clicked");
+          clearTimeout(btn._addedTimer);
+          btn._addedTimer = setTimeout(() => {
+            norm.textContent = "Add to Cart";
+            btn.classList.remove("is-clicked");
+          }, 1100);
+        }
       }
-      const norm = btn.querySelector(".norm-text");
-      if (norm) norm.textContent = btn.classList.contains("is-clicked") ? "✓ Picked" : "Pick Now";
     }
   });
 
@@ -385,4 +393,213 @@ document.addEventListener("DOMContentLoaded", () => {
   if (backToTopBtn) {
     backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
+});
+
+
+/* ==================== 5. INTERACTIVE SHOPPING CART CONTROLLER ==================== */
+const CART_STORAGE_KEY = "vnvy_shopping_cart_v1";
+let cartToastTimer = null;
+
+function readCart() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveCart(items) {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+  } catch (_) {}
+  updateCartUI();
+}
+
+function parsePriceNum(priceStr) {
+  const n = parseFloat(String(priceStr || "0").replace(/[^0-9.]/g, ""));
+  return Number.isNaN(n) ? 0 : n;
+}
+
+function addToCart(merchItem) {
+  const items = readCart();
+  const existing = items.find((i) => i.id === merchItem.id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    items.push({
+      id: merchItem.id,
+      title: merchItem.title,
+      price: merchItem.price,
+      img: merchItem.img,
+      qty: 1
+    });
+  }
+  saveCart(items);
+  showCartToast(`Added "${merchItem.title}" to cart`);
+}
+
+function changeCartQty(id, delta) {
+  const items = readCart();
+  const idx = items.findIndex((i) => i.id === id);
+  if (idx < 0) return;
+  items[idx].qty += delta;
+  if (items[idx].qty <= 0) items.splice(idx, 1);
+  saveCart(items);
+}
+
+function removeCartItem(id) {
+  saveCart(readCart().filter((i) => i.id !== id));
+}
+
+function clearCart() {
+  saveCart([]);
+}
+
+function ensureCartUI() {
+  if (document.getElementById("vnvyCartBackdrop")) return;
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "vnvyCartBackdrop";
+  backdrop.className = "vnvy-cart-backdrop";
+  backdrop.setAttribute("role", "dialog");
+  backdrop.setAttribute("aria-modal", "true");
+  backdrop.setAttribute("aria-label", "Shopping Cart");
+  backdrop.innerHTML = `
+    <div class="vnvy-cart-drawer">
+      <div class="vnvy-cart-header">
+        <h3 class="vnvy-cart-title">Shopping Bag</h3>
+        <button type="button" class="vnvy-cart-close" id="vnvyCartClose" aria-label="Close Cart">×</button>
+      </div>
+      <div class="vnvy-cart-items" id="vnvyCartItems"></div>
+      <div class="vnvy-cart-footer">
+        <div class="vnvy-cart-total-row">
+          <span>Subtotal</span>
+          <span class="vnvy-cart-total-val" id="vnvyCartTotal">$0.00</span>
+        </div>
+        <div class="vnvy-cart-actions">
+          <button type="button" class="vnvy-cart-clear" id="vnvyCartClear">Clear</button>
+          <button type="button" class="vnvy-cart-checkout" id="vnvyCartCheckout">Checkout</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const toast = document.createElement("div");
+  toast.id = "vnvyCartToast";
+  toast.className = "vnvy-cart-toast";
+  toast.innerHTML = `<span id="vnvyCartToastMsg">Added to cart</span><button type="button" id="vnvyToastViewBtn">View Bag</button>`;
+  document.body.appendChild(toast);
+
+  document.getElementById("vnvyCartClose").addEventListener("click", closeCartDrawer);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeCartDrawer();
+  });
+  document.getElementById("vnvyToastViewBtn").addEventListener("click", () => {
+    toast.classList.remove("is-show");
+    openCartDrawer();
+  });
+  document.getElementById("vnvyCartClear").addEventListener("click", () => {
+    if (readCart().length > 0) clearCart();
+  });
+  document.getElementById("vnvyCartCheckout").addEventListener("click", () => {
+    const items = readCart();
+    if (items.length === 0) {
+      alert("Your shopping bag is currently empty!");
+      return;
+    }
+    const total = items.reduce((sum, i) => sum + parsePriceNum(i.price) * i.qty, 0);
+    const count = items.reduce((sum, i) => sum + i.qty, 0);
+    alert(`Thank you for your order!\nItems: ${count}\nTotal: $${total.toFixed(2)}\nConfirmation will be sent via jeekohema1710@gmail.com.`);
+    clearCart();
+    closeCartDrawer();
+  });
+
+  document.getElementById("vnvyCartItems").addEventListener("click", (e) => {
+    const dec = e.target.closest("[data-cart-dec]");
+    if (dec) return changeCartQty(dec.getAttribute("data-cart-dec"), -1);
+    const inc = e.target.closest("[data-cart-inc]");
+    if (inc) return changeCartQty(inc.getAttribute("data-cart-inc"), 1);
+    const rem = e.target.closest("[data-cart-rem]");
+    if (rem) return removeCartItem(rem.getAttribute("data-cart-rem"));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeCartDrawer();
+  });
+}
+
+function openCartDrawer() {
+  ensureCartUI();
+  updateCartUI();
+  const backdrop = document.getElementById("vnvyCartBackdrop");
+  if (backdrop) backdrop.classList.add("is-open");
+}
+
+function closeCartDrawer() {
+  const backdrop = document.getElementById("vnvyCartBackdrop");
+  if (backdrop) backdrop.classList.remove("is-open");
+}
+
+function showCartToast(msg) {
+  ensureCartUI();
+  const toast = document.getElementById("vnvyCartToast");
+  const msgEl = document.getElementById("vnvyCartToastMsg");
+  if (!toast || !msgEl) return;
+  msgEl.textContent = msg;
+  toast.classList.add("is-show");
+  clearTimeout(cartToastTimer);
+  cartToastTimer = setTimeout(() => toast.classList.remove("is-show"), 2600);
+}
+
+function updateCartUI() {
+  const items = readCart();
+  const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
+  const badge = document.getElementById("cartCountBadge");
+  if (badge) badge.textContent = String(totalCount);
+
+  const listEl = document.getElementById("vnvyCartItems");
+  const totalEl = document.getElementById("vnvyCartTotal");
+  if (!listEl || !totalEl) return;
+
+  if (items.length === 0) {
+    listEl.innerHTML = `<div class="vnvy-cart-empty">Your shopping bag is empty.<br />Click <strong>Add to Cart</strong> on any item!</div>`;
+    totalEl.textContent = "$0.00";
+    return;
+  }
+
+  let subtotal = 0;
+  listEl.innerHTML = items.map((i) => {
+    const unit = parsePriceNum(i.price);
+    subtotal += unit * i.qty;
+    return `
+      <div class="vnvy-cart-item">
+        <img src="${i.img}" alt="${i.title}" class="vnvy-cart-thumb" />
+        <div class="vnvy-cart-item-info">
+          <h4>${i.title}</h4>
+          <div class="vnvy-cart-item-price">${i.price}</div>
+          <div class="vnvy-cart-qty-row">
+            <button type="button" class="vnvy-qty-btn" data-cart-dec="${i.id}" aria-label="Decrease quantity">−</button>
+            <span class="vnvy-qty-val">${i.qty}</span>
+            <button type="button" class="vnvy-qty-btn" data-cart-inc="${i.id}" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <button type="button" class="vnvy-cart-remove" data-cart-rem="${i.id}" title="Remove item" aria-label="Remove item">×</button>
+      </div>
+    `;
+  }).join("");
+  totalEl.textContent = `$${subtotal.toFixed(2)}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  ensureCartUI();
+  updateCartUI();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".js-open-cart")) {
+      e.preventDefault();
+      openCartDrawer();
+    }
+  });
 });
