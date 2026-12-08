@@ -36,10 +36,11 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-sans);
+  font-size: 20px;
   color: var(--text-main);
   background: #FFFFFF;
   overflow-x: hidden;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -178,7 +179,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-link-item:hover, .nav-link-item.active { color: var(--pink-deep); background: var(--pink-focus-bg); }
 .nav-link-item:focus-visible, .nav-link-item:active { outline: 2px dashed var(--pink-deep); outline-offset: 2px; }
-.nav-chev { font-size: 11px; opacity: 0.75; }
+.nav-chev { font-size: 16px; line-height: 1; opacity: 0.85; display: inline-block; transform: translateY(1px); }
 .nav-dropdown-panel {
   position: absolute; top: 100%; left: 50%;
   transform: translateX(-50%) translateY(8px);
@@ -276,7 +277,7 @@ a { color: inherit; text-decoration: none; }
 .zodiac-uni-grid { display: grid; grid-template-columns: 520px 1fr; gap: 54px; align-items: center; }
 .zodiac-keychains-showcase { border-radius: 20px; transition: transform 0.35s ease; }
 .zodiac-keychains-showcase:hover { transform: scale(1.03); }
-.zodiac-uni-text p { font-size: 1.06rem; line-height: 1.85; color: var(--text-muted); margin: 0 0 24px; text-align: justify; }
+.zodiac-uni-text p { font-size: 20px; line-height: 1.8; color: var(--text-muted); margin: 0 0 24px; text-align: justify; }
 
 /* ==================== 6. CHARACTER INTRODUCE & TILTED STAR CARDS ==================== */
 .character-wave-section { position: relative; background: var(--mint-wave); padding: 96px 0 110px; overflow: hidden; }
@@ -358,7 +359,7 @@ a { color: inherit; text-decoration: none; }
 .char-card-title { font-size: 1.4rem; font-weight: 700; color: #40C9D4; margin: 4px 0 8px; letter-spacing: 0.04em; }
 .char-star-card.theme-pink .char-card-title { color: var(--pink-deep); }
 .char-star-card.theme-yellow .char-card-title { color: var(--yellow-deep); }
-.char-card-desc { font-size: 13px; color: #949494; max-width: 240px; margin: 0 0 18px; line-height: 1.5; }
+.char-card-desc { font-size: 20px; color: #949494; max-width: 310px; margin: 0 0 18px; line-height: 1.5; }
 
 .char-star-card:focus-within, .state-mode-focus .char-star-card.theme-mint { border: 2.5px dashed var(--mint-deep); }
 .state-mode-focus .char-star-card.theme-pink { border: 2.5px dashed var(--pink-deep); }
@@ -374,10 +375,19 @@ a { color: inherit; text-decoration: none; }
 }
 .shop-filter-label:hover { background: var(--pink-focus-bg); }
 .sr-radio-input:checked + .shop-filter-label { background: var(--pink); border-color: var(--pink-deep); color: #FFFFFF; }
-.shop-meta-kicker { font-size: 11px; font-weight: 700; color: var(--mint-deep); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
-.shop-meta-title { font-size: 15.5px; font-weight: 700; color: #333333; margin: 0 0 14px; }
+.shop-meta-kicker { font-size: 12px; font-weight: 700; color: var(--mint-deep); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.shop-meta-title { font-size: 20px; font-weight: 700; color: #333333; margin: 0 0 14px; }
 .shop-price-action-row { width: 100%; max-width: 290px; display: flex; align-items: center; justify-content: space-between; padding-top: 6px; }
-.shop-price-tag { font-size: 15.5px; font-weight: 700; color: var(--pink-deep); }
+.shop-price-tag { font-size: 20px; font-weight: 700; color: var(--pink-deep); }
+.shop-star-card.theme-pink .shop-meta-kicker,
+.shop-star-card.theme-pink .shop-meta-title,
+.shop-star-card.theme-pink .shop-price-tag { color: var(--pink-deep); }
+.shop-star-card.theme-mint .shop-meta-kicker,
+.shop-star-card.theme-mint .shop-meta-title,
+.shop-star-card.theme-mint .shop-price-tag { color: var(--mint-deep); }
+.shop-star-card.theme-yellow .shop-meta-kicker,
+.shop-star-card.theme-yellow .shop-meta-title,
+.shop-star-card.theme-yellow .shop-price-tag { color: var(--yellow-deep); }
 .shop-pick-btn { min-width: 94px; height: 34px; padding: 0 16px; font-size: 12.5px; }
 
 /* ==================== 8. CONTACT US, PARTNERS & DARK FOOTER ==================== */
@@ -408,8 +418,8 @@ a { color: inherit; text-decoration: none; }
 .info-dot.mint { background: #55B8B8; }
 .info-dot.pink { background: #E97A9A; }
 .info-dot.yellow { background: #E4B44C; }
-.info-card-body h4 { margin: 0 0 3px; font-size: 14px; font-weight: 700; color: var(--pink-deep); }
-.info-card-body p { margin: 0; font-size: 13px; color: var(--text-muted); }
+.info-card-body h4 { margin: 0 0 3px; font-size: 16px; font-weight: 700; color: var(--pink-deep); }
+.info-card-body p { margin: 0; font-size: 20px; color: var(--text-muted); }
 
 .partners-strip-section { padding: 52px 0; background: #FFFFFF; }
 .partners-logos-flex { display: flex; align-items: center; justify-content: space-around; gap: 36px; flex-wrap: wrap; max-width: 1072px; margin: 0 auto; }
@@ -464,7 +474,7 @@ a { color: inherit; text-decoration: none; }
 .char-sheet-heading { font-size: 3.1rem; color: var(--pink-deep); margin: 0 0 6px; }
 .char-sheet-costume-tag { font-size: 13px; font-weight: 700; color: #6B8B99; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 24px; }
 .char-sheet-specs { display: flex; flex-direction: column; gap: 14px; margin: 0; }
-.char-spec-line { display: grid; grid-template-columns: 118px 1fr; font-size: 15.5px; line-height: 1.6; }
+.char-spec-line { display: grid; grid-template-columns: 142px 1fr; font-size: 20px; line-height: 1.6; }
 .char-spec-line dt { font-weight: 700; color: var(--pink-deep); }
 .char-spec-line dd { margin: 0; color: #2F5C6E; font-weight: 500; }
 .char-swatches-row { display: flex; align-items: center; justify-content: center; gap: 44px; margin: 36px 0 48px; flex-wrap: wrap; }
@@ -480,7 +490,7 @@ a { color: inherit; text-decoration: none; }
 
 .behance-hero-banner { background: linear-gradient(135deg, #FFF5F8 0%, #F2FBFC 100%); padding: 48px 0 36px; text-align: center; border-bottom: 1px solid #F0E6EA; }
 .behance-project-title { font-size: 2.5rem; color: var(--pink-deep); margin: 0 0 8px; }
-.behance-project-meta { font-size: 14px; color: #6B7C85; margin: 0 0 24px; }
+.behance-project-meta { font-size: 20px; color: #6B7C85; margin: 0 0 24px; }
 .behance-canvas-container { max-width: 1240px; margin: 32px auto 72px; padding: 0 16px; }
 .behance-seamless-stack { display: flex; flex-direction: column; background: #FFFFFF; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08); }
 .behance-slide-figure { margin: 0; width: 100%; line-height: 0; }

@@ -19,9 +19,9 @@ const CHARACTER_CARDS_DATA = [
   {
     id: "rat",
     title: "RAT",
-    theme: "mint",
+    theme: "pink",
     img: "./img/card_rat_art.png",
-    alt: "RAT Character IP (Chuột Tý)",
+    alt: "RAT Character IP",
     desc: "Character IP creation, licensing & brand collaborations",
     href: "./rat.html",
     btnText: "See more"
@@ -29,9 +29,9 @@ const CHARACTER_CARDS_DATA = [
   {
     id: "ox",
     title: "OX",
-    theme: "pink",
+    theme: "yellow",
     img: "./img/ox_hero_action.png",
-    alt: "OX Character IP (Trâu Ngưu)",
+    alt: "OX Character IP",
     desc: "Character IP creation, licensing & brand collaborations",
     href: "./ox.html",
     btnText: "See more"
@@ -39,7 +39,7 @@ const CHARACTER_CARDS_DATA = [
   {
     id: "cat-secret",
     title: "CAT · SECRET",
-    theme: "yellow",
+    theme: "mint",
     img: "./img/card_secret_mouse.png",
     alt: "Mystery Secret Character IP",
     desc: "Hidden blindbox mystery edition — click to reveal or unlock!",
@@ -63,7 +63,7 @@ const MERCH_ITEMS_DATA = [
   {
     id: "merch-badana",
     category: "badana",
-    theme: "yellow",
+    theme: "mint",
     kicker: "02 · SILK BADANA COLLECTION",
     title: "6-Zodiac Folk Silk Badana Scarf",
     price: "$24.99",
@@ -145,8 +145,8 @@ function renderSiteHeader(activePage) {
       <div class="nav-item-wrap">
         <a href="./rat.html" class="nav-link-item ${isAct("rat") || isAct("ox") ? "active" : ""}">Character <span class="nav-chev">▾</span></a>
         <div class="nav-dropdown-panel">
-          <a href="./rat.html" class="${activePage === "rat" ? "active-sub" : ""}">Rat (Chuột Tý) <span>→</span></a>
-          <a href="./ox.html" class="${activePage === "ox" ? "active-sub" : ""}">Ox (Trâu Ngưu) <span>→</span></a>
+          <a href="./rat.html" class="${activePage === "rat" ? "active-sub" : ""}">Rat</a>
+          <a href="./ox.html" class="${activePage === "ox" ? "active-sub" : ""}">Ox</a>
         </div>
       </div>
       <div class="nav-item-wrap">
@@ -155,17 +155,17 @@ function renderSiteHeader(activePage) {
       <div class="nav-item-wrap">
         <a href="./product.html" class="nav-link-item ${isAct("product")}">Product <span class="nav-chev">▾</span></a>
         <div class="nav-dropdown-panel">
-          <a href="./product.html#keychain">Keychain <span>→</span></a>
-          <a href="./product.html#tote">Tote <span>→</span></a>
-          <a href="./product.html#tshirt">T-shirt <span>→</span></a>
-          <a href="./product.html#badana">Badana <span>→</span></a>
+          <a href="./product.html#keychain">Keychain</a>
+          <a href="./product.html#tote">Tote</a>
+          <a href="./product.html#tshirt">T-shirt</a>
+          <a href="./product.html#badana">Badana</a>
         </div>
       </div>
       <div class="nav-item-wrap">
         <a href="./artist.html" class="nav-link-item ${isAct("artist")}">Artist <span class="nav-chev">▾</span></a>
         <div class="nav-dropdown-panel">
-          <a href="./artist.html#cv">CV (范茹瓊) <span>→</span></a>
-          <a href="./artist.html#portfolio">Portfolio 2024 <span>→</span></a>
+          <a href="./artist.html#cv">CV</a>
+          <a href="./artist.html#portfolio">Portfolio 2024</a>
         </div>
       </div>
       <div class="nav-item-wrap">
@@ -193,8 +193,8 @@ function renderSiteFooter() {
           <div class="footer-links-list">
             <a href="./story.html">Brand Story</a>
             <a href="./artist.html#cv">Author Introduction</a>
-            <a href="./rat.html">THE RAT (Chuột Tý)</a>
-            <a href="./ox.html">THE OX (Trâu Ngưu)</a>
+            <a href="./rat.html">THE RAT</a>
+            <a href="./ox.html">THE OX</a>
           </div>
         </div>
         <div>
@@ -250,7 +250,7 @@ function renderCharacterGrid(container) {
 /* 4. Render 6 Distinct Merchandise Cards Grid */
 function renderMerchGrid(container) {
   container.innerHTML = MERCH_ITEMS_DATA.map((m) => `
-    <article class="shop-star-card" id="${m.id}" data-category="${m.category}">
+    <article class="shop-star-card theme-${m.theme}" id="${m.id}" data-category="${m.category}">
       <div class="shop-visual-stage">
         <svg class="star-backdrop-svg" viewBox="0 0 200 200" aria-hidden="true">
           <path fill="${STAR_FILL[m.theme]}" d="${STAR_SVG_PATH}"/>
