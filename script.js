@@ -1,5 +1,5 @@
 /* ==========================================================================
-   期末作業 - 11320614 范茹瓊 (PHẠM NHƯ QUỲNH)
+   期末作業 - 范茹瓊 (PHẠM NHƯ QUỲNH)
    Modular Shared UI Engine (script.js):
    - Reusable Header, Login Modal, Back-to-Top, and Dark Footer Injection
    - Reusable Star Card & 6 Distinct Merchandise Renderer (Zero Code Duplication)
@@ -216,7 +216,7 @@ function renderSiteFooter() {
         </div>
       </div>
       <div class="footer-bottom-bar">
-        <span>© 2026 Jee Phạm Studio (11320614 范茹瓊) · All Rights Reserved.</span>
+        <span>© 2026 Jee Phạm Studio · All Rights Reserved.</span>
         <div class="tri-dots-row" aria-hidden="true">
           <span class="tri-dot pink"></span>
           <span class="tri-dot mint"></span>

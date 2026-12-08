@@ -1,10 +1,11 @@
 /* ==========================================================================
-   越南越愛 (Viet Nam Viet Yeu) — Modular Isolated Audio Engine
-   - Uses TWO completely independent Audio variables (bgmAudio & clickSfx):
-     * bgmAudio: "Bossa Antigua" by Kevin MacLeod (incompetech.com, CC BY 4.0)
-     * clickSfx: ./audio/mouse-click.mp3 — calls clickSfx.currentTime = 0; clickSfx.play();
-       without ever touching bgmAudio!
-   - Hover sound completely removed.
+   越南越愛 (Viet Nam Viet Yeu) — Completely Separated Audio Engine
+   - BGM Pipeline: Standalone HTML5 <audio> playing "Carefree" by Kevin MacLeod
+     (incompetech.com — Creative Commons: By Attribution 4.0 License).
+   - Click SFX Pipeline: Separate Web Audio AudioContext (sfxCtx) playing
+     decoded ./audio/mouse-click.mp3 AudioBuffer polyphonically.
+     NEVER touches bgmAudio and NEVER shares an HTML5 media session!
+   - Hover sound: completely removed.
    ========================================================================== */
 
 (function initVnvyAudio() {
@@ -32,29 +33,72 @@
     ".vnvy-audio-btn",
   ].join(",");
 
-  // TWO completely independent Audio instances
-  const bgmAudio = new Audio("./audio/bgm-chill-focus.mp3?v=5");
+  /* -------- 1. Standalone HTML5 <audio> for BGM ONLY -------- */
+  const bgmAudio = new Audio("./audio/bgm-chill-focus.mp3?v=6");
   bgmAudio.loop = true;
   bgmAudio.preload = "auto";
 
-  const clickSfx = new Audio("./audio/mouse-click.mp3?v=5");
-  clickSfx.preload = "auto";
+  /* -------- 2. Standalone Web Audio Context for Click SFX ONLY -------- */
+  let sfxCtx = null;
+  let clickBuffer = null;
+  let clickLoading = false;
 
+  function ensureSfxEngine() {
+    if (!sfxCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) sfxCtx = new Ctx();
+    }
+    if (sfxCtx && sfxCtx.state === "suspended") {
+      sfxCtx.resume().catch(() => {});
+    }
+    if (sfxCtx && !clickBuffer && !clickLoading) {
+      clickLoading = true;
+      fetch("./audio/mouse-click.mp3?v=6")
+        .then((r) => {
+          if (!r.ok) throw new Error("click sfx load failed");
+          return r.arrayBuffer();
+        })
+        .then((buf) => sfxCtx.decodeAudioData(buf))
+        .then((decoded) => {
+          clickBuffer = decoded;
+        })
+        .catch(() => {
+          clickLoading = false;
+        });
+    }
+  }
+
+  function playClickSfx(volume, rate) {
+    if (!state.sfxEnabled) return;
+    ensureSfxEngine();
+    if (!sfxCtx || !clickBuffer || sfxCtx.state !== "running") return;
+    try {
+      const src = sfxCtx.createBufferSource();
+      src.buffer = clickBuffer;
+      src.playbackRate.value = rate;
+      const gain = sfxCtx.createGain();
+      gain.gain.value = Math.max(0, Math.min(1, volume));
+      src.connect(gain);
+      gain.connect(sfxCtx.destination);
+      src.start(0);
+    } catch (_) {}
+  }
+
+  /* -------- Shared UI State -------- */
   const state = {
     bgmEnabled: localStorage.getItem(STORAGE.BGM_ENABLED) !== "false",
     sfxEnabled: localStorage.getItem(STORAGE.SFX_ENABLED) !== "false",
-    bgmVolume: parseFloat(localStorage.getItem(STORAGE.BGM_VOLUME) || "0.42"),
+    bgmVolume: parseFloat(localStorage.getItem(STORAGE.BGM_VOLUME) || "0.40"),
     isPlaying: false,
     unlocked: false,
     lastKeyAt: 0,
   };
 
   if (Number.isNaN(state.bgmVolume) || state.bgmVolume < 0 || state.bgmVolume > 1) {
-    state.bgmVolume = 0.42;
+    state.bgmVolume = 0.4;
   }
   bgmAudio.volume = state.bgmVolume;
 
-  // Resume BGM position across pages
   const savedTime = parseFloat(sessionStorage.getItem(STORAGE.BGM_TIME) || "0");
   if (!Number.isNaN(savedTime) && savedTime > 0) {
     bgmAudio.addEventListener(
@@ -79,19 +123,6 @@
     updateDockUI();
   });
 
-  /* -------------------- Independent Click SFX (Never touches bgmAudio) -------------------- */
-  function playClickSfx(volume, rate) {
-    if (!state.sfxEnabled) return;
-    try {
-      clickSfx.volume = Math.max(0, Math.min(1, volume));
-      clickSfx.playbackRate = rate;
-      clickSfx.currentTime = 0;
-      const p = clickSfx.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    } catch (_) {}
-  }
-
-  /* -------------------- Independent BGM Controls -------------------- */
   function startBgm() {
     if (!bgmAudio.paused) return;
     bgmAudio.volume = state.bgmVolume;
@@ -104,16 +135,12 @@
     }
   }
 
-  function stopBgm() {
-    bgmAudio.pause();
-  }
-
   function toggleBgm() {
     state.unlocked = true;
     if (state.isPlaying) {
       state.bgmEnabled = false;
       localStorage.setItem(STORAGE.BGM_ENABLED, "false");
-      stopBgm();
+      bgmAudio.pause();
     } else {
       state.bgmEnabled = true;
       localStorage.setItem(STORAGE.BGM_ENABLED, "true");
@@ -125,7 +152,7 @@
   function toggleSfx() {
     state.sfxEnabled = !state.sfxEnabled;
     localStorage.setItem(STORAGE.SFX_ENABLED, String(state.sfxEnabled));
-    if (state.sfxEnabled) playClickSfx(0.18, 1.0);
+    if (state.sfxEnabled) playClickSfx(0.16, 1.0);
     updateDockUI();
   }
 
@@ -135,7 +162,6 @@
     bgmAudio.volume = state.bgmVolume;
   }
 
-  /* -------------------- Floating Audio Dock UI -------------------- */
   function mountDock() {
     if (document.getElementById("vnvyAudioDock")) return;
 
@@ -145,7 +171,7 @@
     dock.setAttribute("aria-label", "Audio & Chill Focus Player");
 
     dock.innerHTML = `
-      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Chill Focus — Bossa Antigua by Kevin MacLeod (incompetech.com, CC BY 4.0)">
+      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Chill Focus — Carefree by Kevin MacLeod (incompetech.com, CC BY 4.0)">
         <span class="vnvy-eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="vnvy-bgm-label">▶ Chill Focus</span>
       </button>
@@ -200,11 +226,11 @@
     if (sfxIcon) sfxIcon.textContent = state.sfxEnabled ? "🔊" : "🔇";
   }
 
-  /* -------------------- Global Click & Keypress Listeners (Zero Hover) -------------------- */
   function bindGlobalEvents() {
     const unlockOnce = () => {
       if (state.unlocked) return;
       state.unlocked = true;
+      ensureSfxEngine();
       if (state.bgmEnabled && bgmAudio.paused) {
         startBgm();
       }
@@ -218,7 +244,7 @@
       (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
         const isInteractive = Boolean(e.target && e.target.closest && e.target.closest(INTERACTIVE_SELECTOR));
-        playClickSfx(isInteractive ? 0.18 : 0.1, isInteractive ? 1.0 : 0.96);
+        playClickSfx(isInteractive ? 0.16 : 0.09, isInteractive ? 1.0 : 0.96);
       },
       { passive: true }
     );
@@ -231,7 +257,7 @@
         const nowMs = performance.now();
         if (nowMs - state.lastKeyAt < 40) return;
         state.lastKeyAt = nowMs;
-        playClickSfx(0.12, 0.96);
+        playClickSfx(0.11, 0.96);
       },
       { passive: true }
     );
@@ -247,6 +273,9 @@
 
   function boot() {
     mountDock();
+    try {
+      ensureSfxEngine();
+    } catch (_) {}
     bindGlobalEvents();
     if (state.bgmEnabled) {
       startBgm();
