@@ -1,7 +1,7 @@
 /* ==========================================================================
    越南越愛 (Viet Nam Viet Yeu) — Completely Separated Audio Engine
-   - BGM Pipeline: Standalone HTML5 <audio> playing "Carefree" by Kevin MacLeod
-     (incompetech.com — Creative Commons: By Attribution 4.0 License).
+   - BGM Pipeline: Standalone HTML5 <audio> playing "Trống Cơm - Đàn Tranh"
+     by Nguyên Kỳ Đàn Tranh (YouTube Creative Commons Attribution — reuse allowed).
    - Click SFX Pipeline: Separate Web Audio AudioContext (sfxCtx) playing
      decoded ./audio/mouse-click.mp3 AudioBuffer polyphonically.
      NEVER touches bgmAudio and NEVER shares an HTML5 media session!
@@ -34,7 +34,7 @@
   ].join(",");
 
   /* -------- 1. Standalone HTML5 <audio> for BGM ONLY -------- */
-  const bgmAudio = new Audio("./audio/bgm-chill-focus.mp3?v=6");
+  const bgmAudio = new Audio("./audio/bgm-chill-focus.mp3?v=7");
   bgmAudio.loop = true;
   bgmAudio.preload = "auto";
 
@@ -171,9 +171,9 @@
     dock.setAttribute("aria-label", "Audio & Chill Focus Player");
 
     dock.innerHTML = `
-      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Chill Focus — Carefree by Kevin MacLeod (incompetech.com, CC BY 4.0)">
+      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Trống Cơm (Đàn Tranh) — Nguyên Kỳ Đàn Tranh (Creative Commons Attribution)">
         <span class="vnvy-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="vnvy-bgm-label">▶ Chill Focus</span>
+        <span class="vnvy-bgm-label">▶ VN Folk</span>
       </button>
       <div class="vnvy-vol-wrap" title="Background Music Volume">
         <input type="range" id="vnvyVolSlider" class="vnvy-vol-slider" min="0" max="100" value="${Math.round(state.bgmVolume * 100)}" aria-label="Music Volume" />
@@ -218,7 +218,7 @@
     bgmBtn.setAttribute("aria-pressed", String(state.isPlaying));
     const bgmLabel = bgmBtn.querySelector(".vnvy-bgm-label");
     if (bgmLabel) {
-      bgmLabel.textContent = state.isPlaying ? "Chill Focus" : "▶ Chill Focus";
+      bgmLabel.textContent = state.isPlaying ? "VN Folk" : "▶ VN Folk";
     }
 
     sfxBtn.classList.toggle("is-muted", !state.sfxEnabled);
