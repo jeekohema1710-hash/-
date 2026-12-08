@@ -1,7 +1,9 @@
 /* ==========================================================================
    越南越愛 (Viet Nam Viet Yeu) — Modular Audio Engine
-   1) Tactile Hover & Click SFX (Web Audio API, zero latency)
-   2) 888Hz Abundance & 10Hz Alpha Focus Subliminal BGM Player
+   1) Crisp Tactile Mouse Click, Micro-Tick Hover & Mechanical Keypress SFX
+      (Web Audio API filtered noise transients — real click feel, zero latency)
+   2) Cozy Studio Chill Focus BGM ("Bossa Antigua" by Kevin MacLeod,
+      incompetech.com — Creative Commons: By Attribution 4.0 License)
    3) Persistent Floating Audio Dock (auto-injected across all pages)
    ========================================================================== */
 
@@ -33,22 +35,24 @@
 
   const state = {
     ctx: null,
+    noiseBuffer: null,
     bgm: null,
     bgmEnabled: localStorage.getItem(STORAGE.BGM_ENABLED) !== "false",
     sfxEnabled: localStorage.getItem(STORAGE.SFX_ENABLED) !== "false",
-    bgmVolume: parseFloat(localStorage.getItem(STORAGE.BGM_VOLUME) || "0.38"),
+    bgmVolume: parseFloat(localStorage.getItem(STORAGE.BGM_VOLUME) || "0.35"),
     isPlaying: false,
     unlocked: false,
     lastHoverAt: 0,
+    lastKeyAt: 0,
     lastHoverEl: null,
     fadeTimer: null,
   };
 
   if (Number.isNaN(state.bgmVolume) || state.bgmVolume < 0 || state.bgmVolume > 1) {
-    state.bgmVolume = 0.38;
+    state.bgmVolume = 0.35;
   }
 
-  /* -------------------- Web Audio API SFX Engine -------------------- */
+  /* -------------------- Web Audio API Tactile Click Engine -------------------- */
   function ensureAudioContext() {
     if (!state.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -59,97 +63,163 @@
     if (state.ctx && state.ctx.state === "suspended") {
       state.ctx.resume().catch(() => {});
     }
+    if (state.ctx && !state.noiseBuffer) {
+      // Pre-build a crisp 40ms white-noise buffer for realistic mechanical/mouse clicks
+      const len = Math.floor(state.ctx.sampleRate * 0.04);
+      const buf = state.ctx.createBuffer(1, len, state.ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      state.noiseBuffer = buf;
+    }
     return state.ctx;
   }
 
+  // 1) Crisp Micro-Tick on Hover (subtle, realistic UI tick)
   function playHoverSound() {
     if (!state.sfxEnabled) return;
     const nowMs = performance.now();
-    if (nowMs - state.lastHoverAt < 65) return;
+    if (nowMs - state.lastHoverAt < 60) return;
     state.lastHoverAt = nowMs;
 
     const ctx = ensureAudioContext();
-    if (!ctx || ctx.state !== "running") return;
+    if (!ctx || ctx.state !== "running" || !state.noiseBuffer) return;
 
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
+    const src = ctx.createBufferSource();
+    src.buffer = state.noiseBuffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.setValueAtTime(4200, now);
+
     const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.038, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.009);
 
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(690, now);
-    osc.frequency.exponentialRampToValueAtTime(980, now + 0.042);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.036, now + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.052);
-
-    osc.connect(gain);
+    src.connect(filter);
+    filter.connect(gain);
     gain.connect(ctx.destination);
 
-    osc.start(now);
-    osc.stop(now + 0.058);
+    src.start(now);
+    src.stop(now + 0.012);
   }
 
+  // 2) Authentic Mouse-Switch Click ("tik" transient)
   function playClickSound(isInteractive) {
     if (!state.sfxEnabled) return;
     const ctx = ensureAudioContext();
-    if (!ctx) return;
+    if (!ctx || !state.noiseBuffer) return;
     if (ctx.state === "suspended") {
       ctx.resume().catch(() => {});
     }
 
     const now = ctx.currentTime;
-    const bodyOsc = ctx.createOscillator();
-    const bodyGain = ctx.createGain();
 
-    // Warm tactile wooden/bubble pop
-    bodyOsc.type = "triangle";
-    bodyOsc.frequency.setValueAtTime(isInteractive ? 540 : 420, now);
-    bodyOsc.frequency.exponentialRampToValueAtTime(isInteractive ? 210 : 180, now + 0.058);
+    // Layer A: Sharp microswitch click transient (filtered noise burst)
+    const src = ctx.createBufferSource();
+    src.buffer = state.noiseBuffer;
 
-    const peak = isInteractive ? 0.095 : 0.042;
-    bodyGain.gain.setValueAtTime(0.0001, now);
-    bodyGain.gain.linearRampToValueAtTime(peak, now + 0.006);
-    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.072);
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(isInteractive ? 3400 : 2800, now);
+    bp.Q.setValueAtTime(2.0, now);
 
-    bodyOsc.connect(bodyGain);
-    bodyGain.connect(ctx.destination);
-    bodyOsc.start(now);
-    bodyOsc.stop(now + 0.078);
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(isInteractive ? 0.24 : 0.13, now);
+    nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.015);
 
-    // Subtle bright chime sparkle on interactive controls
-    if (isInteractive) {
-      const sparkOsc = ctx.createOscillator();
-      const sparkGain = ctx.createGain();
-      sparkOsc.type = "sine";
-      sparkOsc.frequency.setValueAtTime(1240, now + 0.006);
-      sparkOsc.frequency.exponentialRampToValueAtTime(1560, now + 0.068);
+    src.connect(bp);
+    bp.connect(nGain);
+    nGain.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + 0.018);
 
-      sparkGain.gain.setValueAtTime(0.0001, now + 0.006);
-      sparkGain.gain.linearRampToValueAtTime(0.032, now + 0.016);
-      sparkGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+    // Layer B: Tight tactile click body (6ms impulse)
+    const osc = ctx.createOscillator();
+    const oGain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(isInteractive ? 1200 : 900, now);
+    osc.frequency.exponentialRampToValueAtTime(340, now + 0.008);
 
-      sparkOsc.connect(sparkGain);
-      sparkGain.connect(ctx.destination);
-      sparkOsc.start(now + 0.006);
-      sparkOsc.stop(now + 0.082);
-    }
+    oGain.gain.setValueAtTime(isInteractive ? 0.065 : 0.032, now);
+    oGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.011);
+
+    osc.connect(oGain);
+    oGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.013);
   }
 
-  /* -------------------- Subliminal BGM Controller -------------------- */
+  // 3) Crisp Mechanical Keypress Click (distinct "tik-thock" when typing / pressing keys)
+  function playKeyClickSound(key) {
+    if (!state.sfxEnabled) return;
+    const nowMs = performance.now();
+    if (nowMs - state.lastKeyAt < 32) return;
+    state.lastKeyAt = nowMs;
+
+    const ctx = ensureAudioContext();
+    if (!ctx || !state.noiseBuffer) return;
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+
+    const now = ctx.currentTime;
+    const isSpaceOrEnter = key === " " || key === "Enter" || key === "Backspace";
+    const jitter = 0.94 + Math.random() * 0.12;
+
+    // Layer A: Crisp switch click snap
+    const src = ctx.createBufferSource();
+    src.buffer = state.noiseBuffer;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime((isSpaceOrEnter ? 1900 : 2550) * jitter, now);
+    bp.Q.setValueAtTime(1.6, now);
+
+    const nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(isSpaceOrEnter ? 0.22 : 0.18, now);
+    nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+
+    src.connect(bp);
+    bp.connect(nGain);
+    nGain.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + 0.022);
+
+    // Layer B: Keycap bottom-out click body
+    const osc = ctx.createOscillator();
+    const oGain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime((isSpaceOrEnter ? 460 : 620) * jitter, now);
+    osc.frequency.exponentialRampToValueAtTime(160, now + 0.014);
+
+    oGain.gain.setValueAtTime(isSpaceOrEnter ? 0.085 : 0.06, now);
+    oGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+
+    osc.connect(oGain);
+    oGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.02);
+  }
+
+  /* -------------------- Chill Focus BGM Controller -------------------- */
   function createBgmElement() {
-    const audio = new Audio("./audio/subliminal-abundance-focus.mp3");
+    const audio = new Audio("./audio/bgm-chill-focus.mp3");
     audio.loop = true;
     audio.preload = "auto";
     audio.volume = 0;
 
     const savedTime = parseFloat(sessionStorage.getItem(STORAGE.BGM_TIME) || "0");
-    if (!Number.isNaN(savedTime) && savedTime > 0 && savedTime < 63) {
+    if (!Number.isNaN(savedTime) && savedTime > 0) {
       audio.addEventListener(
         "loadedmetadata",
         () => {
           try {
-            audio.currentTime = savedTime % (audio.duration || 64);
+            if (audio.duration && savedTime < audio.duration - 1) {
+              audio.currentTime = savedTime;
+            }
           } catch (_) {}
         },
         { once: true }
@@ -196,7 +266,7 @@
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
-          fadeBgmTo(state.bgmVolume, 1100);
+          fadeBgmTo(state.bgmVolume, 1000);
         })
         .catch(() => {
           state.isPlaying = false;
@@ -249,17 +319,17 @@
     const dock = document.createElement("aside");
     dock.id = "vnvyAudioDock";
     dock.className = "vnvy-audio-dock";
-    dock.setAttribute("aria-label", "Audio & Subliminal Focus Player");
+    dock.setAttribute("aria-label", "Audio & Chill Focus Player");
 
     dock.innerHTML = `
-      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Subliminal 888Hz Manifest & Focus BGM">
+      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Chill Focus Background Music (Bossa Antigua)">
         <span class="vnvy-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="vnvy-bgm-label">888Hz Focus</span>
+        <span class="vnvy-bgm-label">▶ Chill Focus</span>
       </button>
       <div class="vnvy-vol-wrap" title="Background Music Volume">
         <input type="range" id="vnvyVolSlider" class="vnvy-vol-slider" min="0" max="100" value="${Math.round(state.bgmVolume * 100)}" aria-label="Music Volume" />
       </div>
-      <button type="button" class="vnvy-audio-btn vnvy-sfx-btn" id="vnvySfxBtn" title="Toggle Click & Hover Sound Effects" aria-label="Toggle Click & Hover SFX">
+      <button type="button" class="vnvy-audio-btn vnvy-sfx-btn" id="vnvySfxBtn" title="Toggle Click, Hover & Keypress SFX" aria-label="Toggle Click, Hover & Keypress SFX">
         <span id="vnvySfxIcon">🔊</span>
       </button>
     `;
@@ -293,7 +363,7 @@
     bgmBtn.setAttribute("aria-pressed", String(state.isPlaying));
     const bgmLabel = bgmBtn.querySelector(".vnvy-bgm-label");
     if (bgmLabel) {
-      bgmLabel.textContent = state.isPlaying ? "888Hz Focus" : "▶ 888Hz Focus";
+      bgmLabel.textContent = state.isPlaying ? "Chill Focus" : "▶ Chill Focus";
     }
 
     sfxBtn.classList.toggle("is-muted", !state.sfxEnabled);
@@ -301,9 +371,8 @@
     if (sfxIcon) sfxIcon.textContent = state.sfxEnabled ? "🔊" : "🔇";
   }
 
-  /* -------------------- Global Hover & Click Listeners -------------------- */
+  /* -------------------- Global Hover, Click & Keypress Listeners -------------------- */
   function bindGlobalEvents() {
-    // Unlock audio + auto-start BGM on first user gesture (if enabled)
     const unlockOnce = () => {
       if (state.unlocked) return;
       state.unlocked = true;
@@ -316,7 +385,7 @@
     window.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
     window.addEventListener("keydown", unlockOnce, { once: true, passive: true });
 
-    // Hover SFX on interactive elements (delegated, deduplicated)
+    // Micro-tick hover SFX on interactive elements
     document.addEventListener(
       "mouseover",
       (e) => {
@@ -333,13 +402,24 @@
       { passive: true }
     );
 
-    // Click SFX across the entire page (richer pop on buttons/links, soft tap elsewhere)
+    // Crisp mouse click SFX on pointerdown
     document.addEventListener(
       "pointerdown",
       (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
         const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
         playClickSound(Boolean(target));
+      },
+      { passive: true }
+    );
+
+    // Crisp mechanical keycap click SFX on keydown
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "Shift" || e.key === "CapsLock" || e.key === "Control" || e.key === "Alt") return;
+        playKeyClickSound(e.key);
       },
       { passive: true }
     );
@@ -358,7 +438,6 @@
   function boot() {
     mountDock();
     bindGlobalEvents();
-    // Attempt immediate autoplay if browser permits (e.g., returning user / same-origin nav)
     if (state.bgmEnabled) {
       startBgm();
     }
