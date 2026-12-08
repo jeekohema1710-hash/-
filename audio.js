@@ -4,8 +4,8 @@
       AudioBuffer — polyphonic, zero latency, NEVER interrupts BGM!)
    2) Unified Web Audio Mixer Bus (BGM + SFX mixed smoothly in one stream
       so clicking never ducks, clips, or cuts out the background music)
-   3) Cozy Studio Chill Focus BGM:
-      "Bossa Antigua" Kevin MacLeod (incompetech.com)
+   3) Ultra-Soft Studio Piano Focus BGM:
+      "Evening Fall - Piano" Kevin MacLeod (incompetech.com)
       Licensed under Creative Commons: By Attribution 4.0 License
       http://creativecommons.org/licenses/by/4.0/
    ========================================================================== */
@@ -46,7 +46,7 @@
     bgm: null,
     bgmEnabled: localStorage.getItem(STORAGE.BGM_ENABLED) !== "false",
     sfxEnabled: localStorage.getItem(STORAGE.SFX_ENABLED) !== "false",
-    bgmVolume: parseFloat(localStorage.getItem(STORAGE.BGM_VOLUME) || "0.35"),
+    bgmVolume: parseFloat(localStorage.getItem(STORAGE.BGM_VOLUME) || "0.42"),
     isPlaying: false,
     unlocked: false,
     lastHoverAt: 0,
@@ -56,7 +56,7 @@
   };
 
   if (Number.isNaN(state.bgmVolume) || state.bgmVolume < 0 || state.bgmVolume > 1) {
-    state.bgmVolume = 0.35;
+    state.bgmVolume = 0.42;
   }
 
   /* -------------------- Unified Web Audio Mixer -------------------- */
@@ -69,8 +69,15 @@
         state.sfxGain = state.ctx.createGain();
         state.bgmGain.gain.value = state.bgmVolume;
         state.sfxGain.gain.value = 1.0;
+
+        // High-pass SFX at 1200Hz so low-end click thump never triggers OS audio ducking
+        const sfxHighpass = state.ctx.createBiquadFilter();
+        sfxHighpass.type = "highpass";
+        sfxHighpass.frequency.value = 1200;
+
         state.bgmGain.connect(state.ctx.destination);
-        state.sfxGain.connect(state.ctx.destination);
+        state.sfxGain.connect(sfxHighpass);
+        sfxHighpass.connect(state.ctx.destination);
       }
     }
     if (state.ctx && state.ctx.state === "suspended") {
@@ -85,7 +92,7 @@
   function loadClickSample() {
     if (!state.ctx || state.clickLoading) return;
     state.clickLoading = true;
-    fetch("./audio/mouse-click.mp3")
+    fetch("./audio/mouse-click.mp3?v=2")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load mouse-click.mp3");
         return res.arrayBuffer();
@@ -120,27 +127,27 @@
 
   function playHoverSound() {
     const nowMs = performance.now();
-    if (nowMs - state.lastHoverAt < 70) return;
+    if (nowMs - state.lastHoverAt < 75) return;
     state.lastHoverAt = nowMs;
-    triggerClickSample(0.11, 1.32);
+    triggerClickSample(0.04, 1.35);
   }
 
   function playClickSound(isInteractive) {
-    triggerClickSample(isInteractive ? 0.48 : 0.28, isInteractive ? 1.0 : 0.96);
+    triggerClickSample(isInteractive ? 0.13 : 0.075, isInteractive ? 1.02 : 0.96);
   }
 
   function playKeyClickSound(key) {
     const nowMs = performance.now();
-    if (nowMs - state.lastKeyAt < 32) return;
+    if (nowMs - state.lastKeyAt < 35) return;
     state.lastKeyAt = nowMs;
     const isBigKey = key === " " || key === "Enter" || key === "Backspace";
-    const jitter = 0.92 + Math.random() * 0.12;
-    triggerClickSample(isBigKey ? 0.36 : 0.28, (isBigKey ? 0.86 : 0.96) * jitter);
+    const jitter = 0.93 + Math.random() * 0.12;
+    triggerClickSample(isBigKey ? 0.11 : 0.085, (isBigKey ? 0.88 : 0.98) * jitter);
   }
 
-  /* -------------------- Chill Focus BGM Controller -------------------- */
+  /* -------------------- Soft Piano Focus BGM Controller -------------------- */
   function createBgmElement() {
-    const audio = new Audio("./audio/bgm-chill-focus.mp3");
+    const audio = new Audio("./audio/bgm-chill-focus.mp3?v=2");
     audio.loop = true;
     audio.preload = "auto";
     audio.crossOrigin = "anonymous";
@@ -290,7 +297,7 @@
     dock.setAttribute("aria-label", "Audio & Chill Focus Player");
 
     dock.innerHTML = `
-      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Chill Focus — Bossa Antigua by Kevin MacLeod (incompetech.com, CC BY 4.0)">
+      <button type="button" class="vnvy-audio-btn vnvy-bgm-btn" id="vnvyBgmBtn" title="Soft Focus — Evening Fall (Piano) by Kevin MacLeod (incompetech.com, CC BY 4.0)">
         <span class="vnvy-eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="vnvy-bgm-label">▶ Chill Focus</span>
       </button>
