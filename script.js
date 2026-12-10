@@ -472,3 +472,50 @@ document.addEventListener("DOMContentLoaded", () => {
     backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 });
+
+
+/* ==================== 6. SMOOTH SCROLL FADE-IN OBSERVER ==================== */
+function initFadeInAnimations() {
+  const selectors = [
+    "main section",
+    ".char-star-card",
+    ".shop-star-card",
+    ".pricing-tier-card",
+    ".contact-info-pill-card",
+    ".partner-logo-item",
+    ".char-turn-item",
+    ".behance-slide-figure"
+  ];
+  const targets = Array.from(document.querySelectorAll(selectors.join(", ")));
+  if (targets.length === 0) return;
+
+  targets.forEach((el, idx) => {
+    el.classList.add("vnvy-fade-in");
+    if (el.matches(".char-star-card, .shop-star-card, .pricing-tier-card, .partner-logo-item, .char-turn-item")) {
+      el.style.setProperty("--fade-delay", `${(idx % 4) * 75}ms`);
+    }
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+  );
+
+  targets.forEach((el) => io.observe(el));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  requestAnimationFrame(initFadeInAnimations);
+});

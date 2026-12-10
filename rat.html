@@ -56,37 +56,6 @@
         <div class="char-turn-item"><img src="./img/rat_side.png" alt="THE RAT Side View" /><span>Side View</span></div>
         <div class="char-turn-item"><img src="./img/rat_back.png" alt="THE RAT Back View" /><span>Back View</span></div>
       </div>
-      <!-- 3D MODEL TURNAROUND (Hunyuan 3D · GLB) — 3 fixed angles + free 360° viewer -->
-      <section class="char-3d-section" aria-labelledby="rat3dHeading">
-        <h2 class="char-3d-heading" id="rat3dHeading">3D MODEL · TURNAROUND</h2>
-        <p class="char-3d-sub">Drag to rotate 360° · scroll to zoom · tap an angle below to jump to it</p>
-        <div class="char-3d-stage">
-          <model-viewer class="char-3d-viewer js-3d-main" src="./img/3d/rat_fixed.glb" poster="./img/3d/rat_3d_front.png"
-            alt="THE RAT 3D model" camera-controls auto-rotate auto-rotate-delay="2500" rotation-per-second="24deg"
-            interaction-prompt="none" shadow-intensity="0.9" exposure="1.05" camera-orbit="0deg 82deg auto"
-            environment-image="neutral" loading="eager"></model-viewer>
-          <div class="char-3d-controls">
-            <button type="button" class="btn-pill btn-mint js-3d-angle" data-orbit="0deg 82deg auto">Front</button>
-            <button type="button" class="btn-pill btn-mint js-3d-angle" data-orbit="-90deg 82deg auto">Side</button>
-            <button type="button" class="btn-pill btn-mint js-3d-angle" data-orbit="180deg 82deg auto">Back</button>
-            <button type="button" class="btn-pill btn-mint js-3d-spin">↻ Auto-rotate</button>
-          </div>
-        </div>
-        <div class="char-3d-angles-row">
-          <figure class="char-3d-angle-card js-3d-angle" data-orbit="0deg 82deg auto">
-            <img src="./img/3d/rat_3d_front.png" alt="THE RAT 3D — Front" loading="lazy" />
-            <figcaption>3D · Front 0°</figcaption>
-          </figure>
-          <figure class="char-3d-angle-card js-3d-angle" data-orbit="-90deg 82deg auto">
-            <img src="./img/3d/rat_3d_side.png" alt="THE RAT 3D — Side" loading="lazy" />
-            <figcaption>3D · Side 90°</figcaption>
-          </figure>
-          <figure class="char-3d-angle-card js-3d-angle" data-orbit="180deg 82deg auto">
-            <img src="./img/3d/rat_3d_back.png" alt="THE RAT 3D — Back" loading="lazy" />
-            <figcaption>3D · Back 180°</figcaption>
-          </figure>
-        </div>
-      </section>
     </article>
   </main>
 
