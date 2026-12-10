@@ -15,11 +15,11 @@
   <main>
     <div class="subpage-tabs-bar">
       <a href="./rat.html" class="btn-pill btn-pink is-clicked">
-        <span class="norm-text">01 · THE RAT</span>
+        <span class="norm-text" data-i18n="ratTabActive">01 · THE RAT</span>
         <span class="err-text">⚠ Invalid</span>
       </a>
       <a href="./ox.html" class="btn-pill btn-mint">
-        <span class="norm-text">Switch to 02 · THE OX</span>
+        <span class="norm-text" data-i18n="oxTabSwitch">Switch to 02 · THE OX</span>
         <span class="err-text">⚠ Invalid</span>
       </a>
     </div>
@@ -30,14 +30,14 @@
           <img src="./img/rat_hero.png" alt="THE RAT — Chuột Tý Hero Character" />
         </div>
         <div>
-          <h1 class="char-sheet-heading">THE RAT</h1>
+          <h1 class="char-sheet-heading" data-i18n="charRatTitle">THE RAT</h1>
           <div class="char-sheet-costume-tag">BAN TI VIEN LINH + GIAO LINH TAY THUNG + THUONG + NON DAU +</div>
           <dl class="char-sheet-specs">
-            <div class="char-spec-line"><dt>Personality:</dt><dd>Clever, optimistic, agile &amp; resourceful</dd></div>
-            <div class="char-spec-line"><dt>Role:</dt><dd>Lead Zodiac Messenger &amp; Folk Festival Herald</dd></div>
+            <div class="char-spec-line"><dt data-i18n="specPersonality">Personality:</dt><dd data-i18n="ratPersonality">Clever, optimistic, agile &amp; resourceful</dd></div>
+            <div class="char-spec-line"><dt data-i18n="specRole">Role:</dt><dd data-i18n="ratRole">Lead Zodiac Messenger &amp; Folk Festival Herald</dd></div>
             <div class="char-spec-line">
-              <dt>Features:</dt>
-              <dd>Woven bamboo conical crown (Nón Lá)<br />Star-patterned indigo vest &amp; yellow sleeves<br />Asymmetric teal-and-pink inner ears</dd>
+              <dt data-i18n="specFeatures">Features:</dt>
+              <dd data-i18n="ratFeatures" data-i18n-html="true">Woven bamboo conical crown (Non La)<br />Star-patterned indigo vest &amp; yellow sleeves<br />Asymmetric teal-and-pink inner ears</dd>
             </div>
           </dl>
         </div>
@@ -56,6 +56,37 @@
         <div class="char-turn-item"><img src="./img/rat_side.png" alt="THE RAT Side View" /><span>Side View</span></div>
         <div class="char-turn-item"><img src="./img/rat_back.png" alt="THE RAT Back View" /><span>Back View</span></div>
       </div>
+      <!-- 3D MODEL TURNAROUND (Hunyuan 3D · GLB) — 3 fixed angles + free 360° viewer -->
+      <section class="char-3d-section" aria-labelledby="rat3dHeading">
+        <h2 class="char-3d-heading" id="rat3dHeading">3D MODEL · TURNAROUND</h2>
+        <p class="char-3d-sub">Drag to rotate 360° · scroll to zoom · tap an angle below to jump to it</p>
+        <div class="char-3d-stage">
+          <model-viewer class="char-3d-viewer js-3d-main" src="./img/3d/rat_fixed.glb" poster="./img/3d/rat_3d_front.png"
+            alt="THE RAT 3D model" camera-controls auto-rotate auto-rotate-delay="2500" rotation-per-second="24deg"
+            interaction-prompt="none" shadow-intensity="0.9" exposure="1.05" camera-orbit="0deg 82deg auto"
+            environment-image="neutral" loading="eager"></model-viewer>
+          <div class="char-3d-controls">
+            <button type="button" class="btn-pill btn-mint js-3d-angle" data-orbit="0deg 82deg auto">Front</button>
+            <button type="button" class="btn-pill btn-mint js-3d-angle" data-orbit="-90deg 82deg auto">Side</button>
+            <button type="button" class="btn-pill btn-mint js-3d-angle" data-orbit="180deg 82deg auto">Back</button>
+            <button type="button" class="btn-pill btn-mint js-3d-spin">↻ Auto-rotate</button>
+          </div>
+        </div>
+        <div class="char-3d-angles-row">
+          <figure class="char-3d-angle-card js-3d-angle" data-orbit="0deg 82deg auto">
+            <img src="./img/3d/rat_3d_front.png" alt="THE RAT 3D — Front" loading="lazy" />
+            <figcaption>3D · Front 0°</figcaption>
+          </figure>
+          <figure class="char-3d-angle-card js-3d-angle" data-orbit="-90deg 82deg auto">
+            <img src="./img/3d/rat_3d_side.png" alt="THE RAT 3D — Side" loading="lazy" />
+            <figcaption>3D · Side 90°</figcaption>
+          </figure>
+          <figure class="char-3d-angle-card js-3d-angle" data-orbit="180deg 82deg auto">
+            <img src="./img/3d/rat_3d_back.png" alt="THE RAT 3D — Back" loading="lazy" />
+            <figcaption>3D · Back 180°</figcaption>
+          </figure>
+        </div>
+      </section>
     </article>
   </main>
 
@@ -63,7 +94,7 @@
   <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="login-card-box">
       <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
-      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;" data-i18n="loginTitle">Sign In or Register</h3>
       <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
         <select class="form-input-field" aria-label="Region">
           <option value="tw">臺灣 (Taiwan)</option>
@@ -71,8 +102,8 @@
           <option value="vn">Việt Nam (Vietnam)</option>
         </select>
         <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
-        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
-          <span class="norm-text">Continue</span>
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:var(--pink-deep);border-color:var(--pink-deep);color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text" data-i18n="loginContinue">Continue</span>
           <span class="err-text">⚠ Invalid</span>
         </button>
       </form>
@@ -88,6 +119,9 @@
     </div>
   </div>
   <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/cart.js"></script>
   <script src="./script.js"></script>
   <script src="./audio.js"></script>
 </body>

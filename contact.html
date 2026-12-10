@@ -15,14 +15,14 @@
   <main>
     <section class="contact-us-section" id="contact">
       <div class="container">
-        <h1 class="section-heading pink">CONTACT US</h1>
+        <h1 class="section-heading pink" data-i18n="contactHeading">CONTACT US</h1>
         <div class="contact-grid-two-col">
-          <form class="contact-form-card" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to jeekohema1710@gmail.com');">
-            <input type="text" class="form-input-field" placeholder="Your Name" required aria-label="Your Name" />
-            <input type="email" class="form-input-field" placeholder="Email Address" required aria-label="Email Address" />
-            <textarea class="form-textarea-field" placeholder="Tell us about your project, licensing inquiry, or idea..." required aria-label="Message"></textarea>
+          <form class="contact-form-card js-contact-form">
+            <input type="text" name="name" class="form-input-field" placeholder="Your Name" data-i18n-placeholder="phName" required aria-label="Your Name" />
+            <input type="email" name="email" class="form-input-field" placeholder="Email Address" data-i18n-placeholder="phEmail" required aria-label="Email Address" />
+            <textarea name="message" class="form-textarea-field" placeholder="Tell us about your project, licensing inquiry, or idea..." data-i18n-placeholder="phMessage" required aria-label="Message"></textarea>
             <button type="submit" class="btn-pill btn-pink btn-send-msg">
-              <span class="norm-text">Send Message</span>
+              <span class="norm-text" data-i18n="sendMessage">Send Message</span>
               <span class="err-text">⚠ Invalid</span>
             </button>
           </form>
@@ -30,15 +30,15 @@
           <div class="contact-info-stack">
             <div class="contact-info-pill-card">
               <span class="info-dot mint"></span>
-              <div class="info-card-body"><h4>Live Studio Hours</h4><p>Monday – Sunday, 09:00 AM – 10:00 PM</p></div>
+              <div class="info-card-body"><h4 data-i18n="studioHoursTitle">Live Studio Hours</h4><p data-i18n="studioHoursDesc">Monday – Sunday, 09:00 AM – 10:00 PM</p></div>
             </div>
             <div class="contact-info-pill-card">
               <span class="info-dot pink"></span>
-              <div class="info-card-body"><h4>Direct Email</h4><p>jeekohema1710@gmail.com</p></div>
+              <div class="info-card-body"><h4 data-i18n="directEmailTitle">Direct Email</h4><p>jeekohema1710@gmail.com</p></div>
             </div>
             <div class="contact-info-pill-card">
               <span class="info-dot yellow"></span>
-              <div class="info-card-body"><h4>Social &amp; Portfolio</h4><p>Instagram · Behance · Facebook (@jeepham)</p></div>
+              <div class="info-card-body"><h4 data-i18n="socialPortfolioTitle">Social &amp; Portfolio</h4><p>Instagram · Behance · Facebook (@jeepham)</p></div>
             </div>
           </div>
         </div>
@@ -47,7 +47,7 @@
 
     <section class="partners-strip-section">
       <div class="container">
-        <h2 class="section-heading pink">PARTNER</h2>
+        <h2 class="section-heading pink" data-i18n="partnerHeading">PARTNER</h2>
         <div class="partners-logos-flex">
           <img src="./img/partner_1.png" alt="Lenovo" class="partner-logo-item" />
           <img src="./img/partner_2.png" alt="Samsung" class="partner-logo-item" />
@@ -62,7 +62,7 @@
   <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="login-card-box">
       <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
-      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;" data-i18n="loginTitle">Sign In or Register</h3>
       <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
         <select class="form-input-field" aria-label="Region">
           <option value="tw">臺灣 (Taiwan)</option>
@@ -70,8 +70,8 @@
           <option value="vn">Việt Nam (Vietnam)</option>
         </select>
         <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
-        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
-          <span class="norm-text">Continue</span>
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:var(--pink-deep);border-color:var(--pink-deep);color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text" data-i18n="loginContinue">Continue</span>
           <span class="err-text">⚠ Invalid</span>
         </button>
       </form>
@@ -87,6 +87,9 @@
     </div>
   </div>
   <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/cart.js"></script>
   <script src="./script.js"></script>
   <script src="./audio.js"></script>
 </body>

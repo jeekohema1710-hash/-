@@ -41,17 +41,17 @@
     <!-- 2. ZODIAC IP UNIVERSITY -->
     <section class="zodiac-university-section" id="story-preview">
       <div class="container">
-        <h2 class="section-heading teal">ZODIAC IP UNIVERSITY</h2>
+        <h2 class="section-heading teal" data-i18n="storyHeading">ZODIAC IP UNIVERSE</h2>
         <div class="zodiac-uni-grid">
           <div class="zodiac-keychains-showcase">
             <img src="./img/merch_keychains_6.png" alt="6-Character Acrylic Keychain Collection (Transparent PNG)" />
           </div>
           <div class="zodiac-uni-text">
-            <p>
-              <strong>越南越愛</strong> is a creative project and cultural IP brand born from a deep love for Vietnamese heritage blended with contemporary design thinking. Rooted in fine arts research, 3D character design, and the historical reconstruction of traditional Vietnamese attire across the Ly, Tran, Le, and Nguyen dynasties—such as Ao Tac, Ao Giao Linh, and Ao Nhat Binh—the project brings traditional Vietnamese garments out of academic texts, reimagining them into vivid, relatable creations for younger audiences.
+            <p data-i18n="storyBody" data-i18n-html="true">
+              <strong>越南越愛</strong> is a creative project and cultural IP brand born from a deep love for Vietnamese heritage blended with contemporary design thinking. Rooted in fine arts research, 3D character design, and the historical reconstruction of traditional Vietnamese attire across the Ly, Tran, Le, and Nguyen dynasties, the project brings traditional Vietnamese garments out of academic texts, reimagining them into vivid, relatable creations for younger audiences.
             </p>
             <a href="./story.html" class="btn-pill btn-mint">
-              <span class="norm-text">Explore Story →</span>
+              <span class="norm-text" data-i18n="exploreStory">Explore Story</span>
               <span class="err-text">⚠ Invalid</span>
             </a>
           </div>
@@ -74,26 +74,7 @@
       </div>
 
       <div class="container">
-        <h2 class="section-heading white">CHARACTER INTRODUCE</h2>
-
-        <!-- Video 3: Custom Radio + Label Binding for 5 Component States -->
-        <div class="state-switcher-bar" role="radiogroup" aria-label="Component State Switcher">
-          <span class="state-switcher-label">✦ Component States:</span>
-          <input type="radio" name="compStateRadio" id="radio-st-default" value="default" class="sr-radio-input" checked />
-          <label for="radio-st-default" class="custom-radio-pill">1. Default</label>
-
-          <input type="radio" name="compStateRadio" id="radio-st-hover" value="hover" class="sr-radio-input" />
-          <label for="radio-st-hover" class="custom-radio-pill">2. Hover (Rotate Star &amp; Zoom)</label>
-
-          <input type="radio" name="compStateRadio" id="radio-st-focus" value="focus" class="sr-radio-input" />
-          <label for="radio-st-focus" class="custom-radio-pill">3. Focus / Active (Dashed)</label>
-
-          <input type="radio" name="compStateRadio" id="radio-st-disabled" value="disabled" class="sr-radio-input" />
-          <label for="radio-st-disabled" class="custom-radio-pill">4. Disabled</label>
-
-          <input type="radio" name="compStateRadio" id="radio-st-error" value="error" class="sr-radio-input" />
-          <label for="radio-st-error" class="custom-radio-pill">5. Error (⚠ Invalid)</label>
-        </div>
+        <h2 class="section-heading white" data-i18n="charHeading">CHARACTER INTRODUCE</h2>
 
         <!-- Reusable Character Cards Grid (RAT -> rat.html, OX -> ox.html, CAT -> Secret Mouse Silhouette) -->
         <div class="character-cards-grid" id="jsCharacterCardsGrid"></div>
@@ -114,23 +95,23 @@
     <!-- 4. MERCHANDISE SHOP (6 Distinct Merchandise Items on Tilted Stars) -->
     <section class="merch-shop-section" id="merchandise-shop">
       <div class="container">
-        <h2 class="section-heading pink">MERCHANDISE SHOP</h2>
+        <h2 class="section-heading pink" data-i18n="merchHeading">MERCHANDISE SHOP</h2>
 
         <div class="shop-filter-bar" role="radiogroup" aria-label="Filter Merchandise">
           <input type="radio" name="shopCategoryFilter" id="home-cat-all" value="all" class="sr-radio-input" checked />
-          <label for="home-cat-all" class="shop-filter-label">All Goods</label>
+          <label for="home-cat-all" class="shop-filter-label" data-i18n="filterAllGoods">All</label>
 
           <input type="radio" name="shopCategoryFilter" id="home-cat-keychain" value="keychain" class="sr-radio-input" />
-          <label for="home-cat-keychain" class="shop-filter-label">Keychain &amp; Charm</label>
+          <label for="home-cat-keychain" class="shop-filter-label" data-i18n="filterKeychain">Keychain &amp; Charm</label>
 
           <input type="radio" name="shopCategoryFilter" id="home-cat-tote" value="tote" class="sr-radio-input" />
-          <label for="home-cat-tote" class="shop-filter-label">Tote</label>
+          <label for="home-cat-tote" class="shop-filter-label" data-i18n="filterTote">Tote</label>
 
           <input type="radio" name="shopCategoryFilter" id="home-cat-tshirt" value="tshirt" class="sr-radio-input" />
-          <label for="home-cat-tshirt" class="shop-filter-label">T-shirt</label>
+          <label for="home-cat-tshirt" class="shop-filter-label" data-i18n="filterTshirt">T-shirt</label>
 
           <input type="radio" name="shopCategoryFilter" id="home-cat-badana" value="badana" class="sr-radio-input" />
-          <label for="home-cat-badana" class="shop-filter-label">Badana &amp; Stickers</label>
+          <label for="home-cat-badana" class="shop-filter-label" data-i18n="filterBadana">Badana &amp; Stickers</label>
         </div>
 
         <!-- Reusable 6 Distinct Merchandise Grid (injected by script.js) -->
@@ -141,14 +122,14 @@
     <!-- 5. CONTACT US -->
     <section class="contact-us-section" id="contact">
       <div class="container">
-        <h2 class="section-heading pink">CONTACT US</h2>
+        <h2 class="section-heading pink" data-i18n="contactHeading">CONTACT US</h2>
         <div class="contact-grid-two-col">
-          <form class="contact-form-card" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to jeekohema1710@gmail.com');">
-            <input type="text" class="form-input-field" placeholder="Your Name" required aria-label="Your Name" />
-            <input type="email" class="form-input-field" placeholder="Email Address" required aria-label="Email Address" />
-            <textarea class="form-textarea-field" placeholder="Tell us about your project, licensing inquiry, or idea..." required aria-label="Message"></textarea>
+          <form class="contact-form-card js-contact-form">
+            <input type="text" name="name" class="form-input-field" placeholder="Your Name" data-i18n-placeholder="phName" required aria-label="Your Name" />
+            <input type="email" name="email" class="form-input-field" placeholder="Email Address" data-i18n-placeholder="phEmail" required aria-label="Email Address" />
+            <textarea name="message" class="form-textarea-field" placeholder="Tell us about your project, licensing inquiry, or idea..." data-i18n-placeholder="phMessage" required aria-label="Message"></textarea>
             <button type="submit" class="btn-pill btn-pink btn-send-msg">
-              <span class="norm-text">Send Message</span>
+              <span class="norm-text" data-i18n="sendMessage">Send Message</span>
               <span class="err-text">⚠ Invalid</span>
             </button>
           </form>
@@ -156,15 +137,15 @@
           <div class="contact-info-stack">
             <div class="contact-info-pill-card">
               <span class="info-dot mint"></span>
-              <div class="info-card-body"><h4>Live Studio Hours</h4><p>Monday – Sunday, 09:00 AM – 10:00 PM</p></div>
+              <div class="info-card-body"><h4 data-i18n="studioHoursTitle">Live Studio Hours</h4><p data-i18n="studioHoursDesc">Monday – Sunday, 09:00 AM – 10:00 PM</p></div>
             </div>
             <div class="contact-info-pill-card">
               <span class="info-dot pink"></span>
-              <div class="info-card-body"><h4>Direct Email</h4><p>jeekohema1710@gmail.com</p></div>
+              <div class="info-card-body"><h4 data-i18n="directEmailTitle">Direct Email</h4><p>jeekohema1710@gmail.com</p></div>
             </div>
             <div class="contact-info-pill-card">
               <span class="info-dot yellow"></span>
-              <div class="info-card-body"><h4>Social &amp; Portfolio</h4><p>Instagram · Behance · Facebook (@jeepham)</p></div>
+              <div class="info-card-body"><h4 data-i18n="socialPortfolioTitle">Social &amp; Portfolio</h4><p>Instagram · Behance · Facebook (@jeepham)</p></div>
             </div>
           </div>
         </div>
@@ -174,7 +155,7 @@
     <!-- 6. PARTNER LOGOS ROW -->
     <section class="partners-strip-section" aria-label="Selected Brand Collaborations">
       <div class="container">
-        <h2 class="section-heading pink">PARTNER</h2>
+        <h2 class="section-heading pink" data-i18n="partnerHeading">PARTNER</h2>
         <div class="partners-logos-flex">
           <img src="./img/partner_1.png" alt="Lenovo" class="partner-logo-item" />
           <img src="./img/partner_2.png" alt="Samsung" class="partner-logo-item" />
@@ -189,7 +170,7 @@
   <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="login-card-box">
       <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
-      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;" data-i18n="loginTitle">Sign In or Register</h3>
       <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
         <select class="form-input-field" aria-label="Region">
           <option value="tw">臺灣 (Taiwan)</option>
@@ -197,8 +178,8 @@
           <option value="vn">Việt Nam (Vietnam)</option>
         </select>
         <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
-        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
-          <span class="norm-text">Continue</span>
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:var(--pink-deep);border-color:var(--pink-deep);color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text" data-i18n="loginContinue">Continue</span>
           <span class="err-text">⚠ Invalid</span>
         </button>
       </form>
@@ -214,6 +195,9 @@
     </div>
   </div>
   <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/cart.js"></script>
   <script src="./script.js"></script>
   <script src="./audio.js"></script>
 </body>

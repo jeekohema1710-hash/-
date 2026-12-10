@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing &amp; Quotation — 越南越愛 · Jee Pham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header" id="top" data-active-page="pricing"></header>
+
+  <main>
+    <section class="pricing-hero-section">
+      <div class="container">
+        <h1 class="section-heading pink" data-i18n="pricingHeading">PRICING &amp; QUOTATION</h1>
+        <p class="pricing-sub-lead" data-i18n="pricingSub">
+          Transparent creative packages for Character IP, Illustration, Merchandise &amp; Brand Collaborations
+        </p>
+
+        <div class="pricing-grid-3">
+          <article class="pricing-tier-card theme-mint" id="illustration">
+            <span class="pricing-tier-tag" data-i18n="tier1Tag">01 · ILLUSTRATION &amp; MERCH</span>
+            <div class="pricing-tier-price" data-i18n="tier1Price">From $180</div>
+            <p class="pricing-tier-desc" data-i18n="tier1Desc">
+              Stickers, tote/bandana artwork, social media visuals &amp; print-ready files.
+            </p>
+            <ul class="pricing-tier-list">
+              <li data-i18n="tier1Li1">High-resolution RGB &amp; CMYK print-ready files</li>
+              <li data-i18n="tier1Li2">Custom color palette &amp; 2 revision rounds</li>
+              <li data-i18n="tier1Li3">Estimated delivery: 5–7 business days</li>
+            </ul>
+            <button type="button" class="btn-pill btn-mint js-pick-quote" data-package="Illustration & Merch (From $180)">
+              <span class="norm-text" data-i18n="selectPackage">Request This Package</span>
+            </button>
+          </article>
+
+          <article class="pricing-tier-card theme-pink is-featured" id="ip-design">
+            <span class="pricing-tier-tag" data-i18n="tier2Tag">02 · CHARACTER IP PACKAGE</span>
+            <div class="pricing-tier-price" data-i18n="tier2Price">From $580</div>
+            <p class="pricing-tier-desc" data-i18n="tier2Desc">
+              Original character design, 3-view turnaround, color system &amp; 3D concept.
+            </p>
+            <ul class="pricing-tier-list">
+              <li data-i18n="tier2Li1">Original character concept &amp; front/side/back sheet</li>
+              <li data-i18n="tier2Li2">Typography, brand color tokens &amp; 3D print/web preview</li>
+              <li data-i18n="tier2Li3">Estimated delivery: 10–14 business days</li>
+            </ul>
+            <button type="button" class="btn-pill btn-pink js-pick-quote" data-package="Character IP Package (From $580)">
+              <span class="norm-text" data-i18n="selectPackage">Request This Package</span>
+            </button>
+          </article>
+
+          <article class="pricing-tier-card theme-yellow" id="brand-campaign">
+            <span class="pricing-tier-tag" data-i18n="tier3Tag">03 · BRAND CAMPAIGN &amp; FULL IP</span>
+            <div class="pricing-tier-price" data-i18n="tier3Price">Custom Quote</div>
+            <p class="pricing-tier-desc" data-i18n="tier3Desc">
+              Full IP universe, packaging, exhibition poster, 3D art toy &amp; commercial rights.
+            </p>
+            <ul class="pricing-tier-list">
+              <li data-i18n="tier3Li1">Multi-character storytelling &amp; merchandise line</li>
+              <li data-i18n="tier3Li2">Exhibition key visual, CMYK print &amp; web showcase</li>
+              <li data-i18n="tier3Li3">Full commercial licensing &amp; dedicated support</li>
+            </ul>
+            <button type="button" class="btn-pill btn-yellow js-pick-quote" data-package="Brand Campaign & Full IP (Custom Quote)">
+              <span class="norm-text" data-i18n="selectPackage">Request This Package</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-us-section" id="quote">
+      <div class="container">
+        <h2 class="section-heading pink" data-i18n="quoteFormTitle">REQUEST A CUSTOM QUOTE</h2>
+        <form class="contact-form-card quote-form-wrap" id="jsQuoteForm">
+          <div class="quote-form-row">
+            <input type="text" name="name" class="form-input-field" placeholder="Your Name" data-i18n-placeholder="phName" required />
+            <input type="email" name="email" class="form-input-field" placeholder="Email Address" data-i18n-placeholder="phEmail" required />
+          </div>
+          <div class="quote-form-row">
+            <select name="service" id="quoteServiceSelect" class="form-input-field" required>
+              <option value="Illustration & Merch (From $180)">01 · Illustration &amp; Merch (From $180)</option>
+              <option value="Character IP Package (From $580)" selected>02 · Character IP Package (From $580)</option>
+              <option value="Brand Campaign & Full IP (Custom Quote)">03 · Brand Campaign &amp; Full IP (Custom Quote)</option>
+              <option value="Other Custom Project">04 · Other Custom Project</option>
+            </select>
+            <select name="budget" class="form-input-field">
+              <option value="$180 – $400">$180 – $400 USD</option>
+              <option value="$400 – $1,000" selected>$400 – $1,000 USD</option>
+              <option value="$1,000 – $3,000">$1,000 – $3,000 USD</option>
+              <option value="$3,000+">$3,000+ USD</option>
+            </select>
+          </div>
+          <input type="text" name="timeline" class="form-input-field" placeholder="Target Timeline (e.g., 2 weeks, May 2026)" data-i18n-placeholder="quoteTimelinePh" />
+          <textarea name="brief" class="form-textarea-field" placeholder="Describe your brand, deliverables, usage rights, or reference links..." data-i18n-placeholder="quoteBriefPh" required></textarea>
+          <button type="submit" class="btn-pill btn-pink btn-send-msg">
+            <span class="norm-text" data-i18n="submitQuote">Submit Quotation Request</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer-dark" data-shared-footer="true"></footer>
+  <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="login-card-box">
+      <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;" data-i18n="loginTitle">Sign In or Register</h3>
+      <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
+        <select class="form-input-field" aria-label="Region">
+          <option value="tw">臺灣 (Taiwan)</option>
+          <option value="hk">中國香港 (Hong Kong)</option>
+          <option value="vn">Việt Nam (Vietnam)</option>
+        </select>
+        <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:var(--pink-deep);border-color:var(--pink-deep);color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text" data-i18n="loginContinue">Continue</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./script.js"></script>
+  <script src="./audio.js"></script>
+</body>
+</html>

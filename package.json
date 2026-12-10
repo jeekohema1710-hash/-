@@ -1,0 +1,16 @@
+{
+  "name": "vietnam-viet-yeu-studio",
+  "version": "1.0.0",
+  "description": "越南越愛 (Viet Nam Viet Yeu) — Full-stack Portfolio, Merchandise Shop, Quotation & Contact Studio",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16"
+  }
+}

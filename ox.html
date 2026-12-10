@@ -1,94 +1,322 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE OX — Character Introduce · 越南越愛 范茹瓊</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body>
-  <header class="site-header" id="top" data-active-page="ox"></header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      THE OX — Character Introduce · 越南越愛 范茹瓊
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top" data-active-page="ox"></header>
 
-  <main>
-    <div class="subpage-tabs-bar">
-      <a href="./rat.html" class="btn-pill btn-mint">
-        <span class="norm-text">Switch to 01 · THE RAT</span>
-        <span class="err-text">⚠ Invalid</span>
-      </a>
-      <a href="./ox.html" class="btn-pill btn-pink is-clicked">
-        <span class="norm-text">02 · THE OX</span>
-        <span class="err-text">⚠ Invalid</span>
-      </a>
-    </div>
-
-    <article class="char-introduce-sheet" id="ox">
-      <div class="char-sheet-profile-row">
-        <div class="char-sheet-hero-box">
-          <img src="./img/ox_hero_action.png" alt="THE OX — Trâu Ngưu Watercolor Action Pose" />
-        </div>
-        <div>
-          <h1 class="char-sheet-heading">THE OX</h1>
-          <div class="char-sheet-costume-tag">GIAO LINH - XAM MINH - BON HOA</div>
-          <dl class="char-sheet-specs">
-            <div class="char-spec-line"><dt>Personality:</dt><dd>Steadfast, courageous, loyal &amp; mighty</dd></div>
-            <div class="char-spec-line"><dt>Role:</dt><dd>Sacred Guardian Warrior of the Zodiac Realm</dd></div>
-            <div class="char-spec-line">
-              <dt>Features:</dt>
-              <dd>White crescent horns with golden wing motifs<br />One-shoulder turquoise robe &amp; golden tattoos<br />Amethyst martial staff &amp; pink festival sash</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="char-swatches-row" aria-label="THE OX Color Palette">
-        <div class="char-swatch-item"><span class="char-swatch-circle" style="background:#54A8BD;"></span><span class="char-swatch-code">#54A8BD</span></div>
-        <div class="char-swatch-item"><span class="char-swatch-circle" style="background:#E4CED9;"></span><span class="char-swatch-code">#E4CED9</span></div>
-        <div class="char-swatch-item"><span class="char-swatch-circle" style="background:#F46197;"></span><span class="char-swatch-code">#F46197</span></div>
-        <div class="char-swatch-item"><span class="char-swatch-circle" style="background:#FAA83C;"></span><span class="char-swatch-code">#FAA83C</span></div>
-        <div class="char-swatch-item"><span class="char-swatch-circle" style="background:#9B5DE5;"></span><span class="char-swatch-code">#9B5DE5</span></div>
-      </div>
-
-      <div class="char-turnaround-row">
-        <div class="char-turn-item"><img src="./img/ox_front.png" alt="THE OX Front View" /><span>Front View</span></div>
-        <div class="char-turn-item"><img src="./img/ox_side.png" alt="THE OX Side View" /><span>Side View</span></div>
-        <div class="char-turn-item"><img src="./img/ox_back.png" alt="THE OX Back View" /><span>Back View</span></div>
-      </div>
-    </article>
-  </main>
-
-  <footer class="site-footer-dark" data-shared-footer="true"></footer>
-  <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="login-card-box">
-      <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
-      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
-      <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
-        <select class="form-input-field" aria-label="Region">
-          <option value="tw">臺灣 (Taiwan)</option>
-          <option value="hk">中國香港 (Hong Kong)</option>
-          <option value="vn">Việt Nam (Vietnam)</option>
-        </select>
-        <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
-        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
-          <span class="norm-text">Continue</span>
+    <main>
+      <div class="subpage-tabs-bar">
+        <a href="./rat.html" class="btn-pill btn-mint">
+          <span class="norm-text">← Switch to 01 · THE RAT</span>
           <span class="err-text">⚠ Invalid</span>
-        </button>
-      </form>
-      <p style="font-size:12px;color:#888888;margin:18px 0 12px;">—— Join with ——</p>
-      <div style="display:flex;justify-content:center;gap:16px;margin-bottom:16px;">
-        <button type="button" class="btn-pill btn-mint" style="min-width:72px;height:36px;">LINE</button>
-        <button type="button" class="btn-pill btn-pink" style="min-width:72px;height:36px;">Google</button>
-        <button type="button" class="btn-pill btn-yellow" style="min-width:72px;height:36px;">Apple</button>
+        </a>
+        <a href="./ox.html" class="btn-pill btn-pink is-clicked">
+          <span class="norm-text" data-i18n="oxTabActive">02 · THE OX</span>
+          <span class="err-text">⚠ Invalid</span>
+        </a>
       </div>
-      <label style="font-size:11.5px;color:#888888;display:flex;align-items:center;justify-content:center;gap:6px;">
-        <input type="checkbox" checked /> By checking, you agree to our Terms of Service &amp; Privacy Policy
-      </label>
+
+      <article class="char-introduce-sheet" id="ox">
+        <div class="char-sheet-profile-row">
+          <div class="char-sheet-hero-box">
+            <img
+              src="./img/ox_hero_action.png"
+              alt="THE OX — Trâu Ngưu Watercolor Action Pose"
+            />
+          </div>
+          <div>
+            <h1 class="char-sheet-heading" data-i18n="charOxTitle">THE OX</h1>
+            <div class="char-sheet-costume-tag">
+              GIAO LINH - XAM MINH - BON HOA
+            </div>
+            <dl class="char-sheet-specs">
+              <div class="char-spec-line">
+                <dt data-i18n="specPersonality">Personality:</dt>
+                <dd data-i18n="oxPersonality">Steadfast, courageous, loyal &amp; mighty</dd>
+              </div>
+              <div class="char-spec-line">
+                <dt data-i18n="specRole">Role:</dt>
+                <dd data-i18n="oxRole">Sacred Guardian Warrior of the Zodiac Realm</dd>
+              </div>
+              <div class="char-spec-line">
+                <dt data-i18n="specFeatures">Features:</dt>
+                <dd data-i18n="oxFeatures" data-i18n-html="true">
+                  White crescent horns with golden wing motifs<br />One-shoulder
+                  turquoise robe &amp; golden tattoos<br />Amethyst martial
+                  staff &amp; pink festival sash
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="char-swatches-row" aria-label="THE OX Color Palette">
+          <div class="char-swatch-item">
+            <span class="char-swatch-circle" style="background: #54a8bd"></span
+            ><span class="char-swatch-code">#54A8BD</span>
+          </div>
+          <div class="char-swatch-item">
+            <span class="char-swatch-circle" style="background: #e4ced9"></span
+            ><span class="char-swatch-code">#E4CED9</span>
+          </div>
+          <div class="char-swatch-item">
+            <span class="char-swatch-circle" style="background: #f46197"></span
+            ><span class="char-swatch-code">#F46197</span>
+          </div>
+          <div class="char-swatch-item">
+            <span class="char-swatch-circle" style="background: #faa83c"></span
+            ><span class="char-swatch-code">#FAA83C</span>
+          </div>
+          <div class="char-swatch-item">
+            <span class="char-swatch-circle" style="background: #9b5de5"></span
+            ><span class="char-swatch-code">#9B5DE5</span>
+          </div>
+        </div>
+
+        <div class="char-turnaround-row">
+          <div class="char-turn-item">
+            <img src="./img/ox_front.png" alt="THE OX Front View" /><span
+              >Front View</span
+            >
+          </div>
+          <div class="char-turn-item">
+            <img src="./img/ox_side.png" alt="THE OX Side View" /><span
+              >Side View</span
+            >
+          </div>
+          <div class="char-turn-item">
+            <img src="./img/ox_back.png" alt="THE OX Back View" /><span
+              >Back View</span
+            >
+          </div>
+        </div>
+        <!-- 3D MODEL TURNAROUND (Hunyuan 3D · GLB) — 3 fixed angles + free 360° viewer -->
+        <section class="char-3d-section" aria-labelledby="ox3dHeading">
+          <h2 class="char-3d-heading" id="ox3dHeading">
+            3D MODEL · TURNAROUND
+          </h2>
+          <p class="char-3d-sub">
+            Drag to rotate 360° · scroll to zoom · tap an angle below to jump to
+            it
+          </p>
+          <div class="char-3d-stage">
+            <model-viewer
+              class="char-3d-viewer js-3d-main"
+              src="./img/3d/ox_fixed.glb"
+              poster="./img/3d/ox_3d_front.png"
+              alt="THE OX 3D model"
+              camera-controls
+              auto-rotate
+              auto-rotate-delay="2500"
+              rotation-per-second="24deg"
+              interaction-prompt="none"
+              shadow-intensity="0.9"
+              exposure="1.05"
+              camera-orbit="0deg 82deg auto"
+              environment-image="neutral"
+              loading="eager"
+            ></model-viewer>
+            <div class="char-3d-controls">
+              <button
+                type="button"
+                class="btn-pill btn-pink js-3d-angle"
+                data-orbit="0deg 82deg auto"
+              >
+                Front
+              </button>
+              <button
+                type="button"
+                class="btn-pill btn-pink js-3d-angle"
+                data-orbit="-90deg 82deg auto"
+              >
+                Side
+              </button>
+              <button
+                type="button"
+                class="btn-pill btn-pink js-3d-angle"
+                data-orbit="180deg 82deg auto"
+              >
+                Back
+              </button>
+              <button type="button" class="btn-pill btn-mint js-3d-spin">
+                ↻ Auto-rotate
+              </button>
+            </div>
+          </div>
+          <div class="char-3d-angles-row">
+            <figure
+              class="char-3d-angle-card js-3d-angle"
+              data-orbit="0deg 82deg auto"
+            >
+              <img
+                src="./img/3d/ox_3d_front.png"
+                alt="THE OX 3D — Front"
+                loading="lazy"
+              />
+              <figcaption>3D · Front 0°</figcaption>
+            </figure>
+            <figure
+              class="char-3d-angle-card js-3d-angle"
+              data-orbit="-90deg 82deg auto"
+            >
+              <img
+                src="./img/3d/ox_3d_side.png"
+                alt="THE OX 3D — Side"
+                loading="lazy"
+              />
+              <figcaption>3D · Side 90°</figcaption>
+            </figure>
+            <figure
+              class="char-3d-angle-card js-3d-angle"
+              data-orbit="180deg 82deg auto"
+            >
+              <img
+                src="./img/3d/ox_3d_back.png"
+                alt="THE OX 3D — Back"
+                loading="lazy"
+              />
+              <figcaption>3D · Back 180°</figcaption>
+            </figure>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer-dark" data-shared-footer="true"></footer>
+    <div
+      class="login-modal-backdrop"
+      id="loginModalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginModalTitle"
+    >
+      <div class="login-card-box">
+        <button
+          type="button"
+          class="login-close-btn"
+          id="closeLoginModal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h3
+          id="loginModalTitle"
+          class="section-heading pink"
+          style="font-size: 1.75rem; margin: 0 0 18px"
+        >
+          Sign In or Register
+        </h3>
+        <form
+          onsubmit="
+            event.preventDefault();
+            alert('Signed in successfully!');
+            document
+              .getElementById('loginModalBackdrop')
+              .classList.remove('is-open');
+          "
+          style="display: flex; flex-direction: column; gap: 14px"
+        >
+          <select class="form-input-field" aria-label="Region">
+            <option value="tw">臺灣 (Taiwan)</option>
+            <option value="hk">中國香港 (Hong Kong)</option>
+            <option value="vn">Việt Nam (Vietnam)</option>
+          </select>
+          <input
+            type="text"
+            class="form-input-field"
+            placeholder="Please enter your email or phone number"
+            required
+          />
+          <button
+            type="submit"
+            class="btn-pill btn-pink"
+            style="
+              width: 100%;
+              height: 44px;
+              background: var(--pink-deep);
+              border-color: var(--pink-deep);
+              color: #ffffff;
+              border-radius: 10px;
+            "
+          >
+            <span class="norm-text" data-i18n="loginContinue">Continue</span>
+            <span class="err-text">⚠ Invalid</span>
+          </button>
+        </form>
+        <p style="font-size: 12px; color: #888888; margin: 18px 0 12px">
+          —— Join with ——
+        </p>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+          "
+        >
+          <button
+            type="button"
+            class="btn-pill btn-mint"
+            style="min-width: 72px; height: 36px"
+          >
+            LINE
+          </button>
+          <button
+            type="button"
+            class="btn-pill btn-pink"
+            style="min-width: 72px; height: 36px"
+          >
+            Google
+          </button>
+          <button
+            type="button"
+            class="btn-pill btn-yellow"
+            style="min-width: 72px; height: 36px"
+          >
+            Apple
+          </button>
+        </div>
+        <label
+          style="
+            font-size: 11.5px;
+            color: #888888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+          "
+        >
+          <input type="checkbox" checked /> By checking, you agree to our Terms
+          of Service &amp; Privacy Policy
+        </label>
+      </div>
     </div>
-  </div>
-  <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+    <button
+      type="button"
+      class="back-to-top-fab"
+      id="backToTopBtn"
+      title="Back to Top"
+      aria-label="Back to Top"
+    >
+      ↑
+    </button>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/cart.js"></script>
   <script src="./script.js"></script>
   <script src="./audio.js"></script>
-</body>
+  </body>
 </html>

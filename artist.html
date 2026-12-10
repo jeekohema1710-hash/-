@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Artist (CV &amp; Portfolio) — 范茹瓊 (PHAM NHU QUYNH) · 越南越愛</title>
+  <title>Artist (CV &amp; Portfolio) — Jee Pham · 越南越愛</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -15,26 +15,26 @@
   <main>
     <section class="behance-hero-banner">
       <div class="container">
-        <h1 class="behance-project-title">PORTFOLIO · PHAM NHU QUYNH</h1>
-        <p class="behance-project-meta">
+        <h1 class="behance-project-title" data-i18n="portfolioTitle">PORTFOLIO · JEE PHAM</h1>
+        <p class="behance-project-meta" data-i18n="portfolioMeta">
           Illustration · Graphic Design · Photography · National Taiwan University of Arts
         </p>
 
         <div class="shop-filter-bar" style="margin-bottom:0;" role="radiogroup" aria-label="Artist Section Filter">
           <input type="radio" name="artistSectionFilter" id="art-sec-all" value="all" class="sr-radio-input" checked />
-          <label for="art-sec-all" class="shop-filter-label">✦ All 46 Spreads (Full Behance View)</label>
+          <label for="art-sec-all" class="shop-filter-label" data-i18n="portAll">✦ All 46 Spreads (Full Behance View)</label>
 
           <input type="radio" name="artistSectionFilter" id="art-sec-cv" value="cv" class="sr-radio-input" />
-          <label for="art-sec-cv" class="shop-filter-label">01 · CV</label>
+          <label for="art-sec-cv" class="shop-filter-label" data-i18n="portCv">01 · CV</label>
 
           <input type="radio" name="artistSectionFilter" id="art-sec-ill" value="illustration" class="sr-radio-input" />
-          <label for="art-sec-ill" class="shop-filter-label">02 · Illustration</label>
+          <label for="art-sec-ill" class="shop-filter-label" data-i18n="portIllust">02 · Illustration</label>
 
           <input type="radio" name="artistSectionFilter" id="art-sec-des" value="design" class="sr-radio-input" />
-          <label for="art-sec-des" class="shop-filter-label">03 · Graphic Design</label>
+          <label for="art-sec-des" class="shop-filter-label" data-i18n="portDesign">03 · Graphic Design</label>
 
           <input type="radio" name="artistSectionFilter" id="art-sec-pho" value="photography" class="sr-radio-input" />
-          <label for="art-sec-pho" class="shop-filter-label">04 · Photography</label>
+          <label for="art-sec-pho" class="shop-filter-label" data-i18n="portPhoto">04 · Photography</label>
         </div>
       </div>
     </section>
@@ -95,7 +95,7 @@
   <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="login-card-box">
       <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
-      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;" data-i18n="loginTitle">Sign In or Register</h3>
       <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
         <select class="form-input-field" aria-label="Region">
           <option value="tw">臺灣 (Taiwan)</option>
@@ -103,8 +103,8 @@
           <option value="vn">Việt Nam (Vietnam)</option>
         </select>
         <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
-        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
-          <span class="norm-text">Continue</span>
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:var(--pink-deep);border-color:var(--pink-deep);color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text" data-i18n="loginContinue">Continue</span>
           <span class="err-text">⚠ Invalid</span>
         </button>
       </form>
@@ -120,6 +120,9 @@
     </div>
   </div>
   <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/cart.js"></script>
   <script src="./script.js"></script>
   <script src="./audio.js"></script>
 </body>

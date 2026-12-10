@@ -19,19 +19,19 @@
 
     <section class="zodiac-university-section">
       <div class="container">
-        <h1 class="section-heading teal">ZODIAC IP UNIVERSITY · BRAND STORY</h1>
+        <h1 class="section-heading teal" data-i18n="storyHeading">ZODIAC IP UNIVERSE</h1>
         <div class="zodiac-uni-grid">
           <div class="zodiac-keychains-showcase">
             <img src="./img/merch_keychains_6.png" alt="6-Character Acrylic Keychain Collection (Transparent PNG)" />
           </div>
           <div class="zodiac-uni-text">
-            <p>
-              <strong>越南越愛</strong> is a creative project and cultural IP brand born from a deep love for Vietnamese heritage blended with contemporary design thinking. Rooted in fine arts research, 3D character design, and the historical reconstruction of traditional Vietnamese attire across the Ly, Tran, Le, and Nguyen dynasties—such as Ao Tac, Ao Giao Linh, and Ao Nhat Binh—the project brings traditional Vietnamese garments out of academic texts, reimagining them into vivid, relatable creations for younger audiences.
+            <p data-i18n="storyBody" data-i18n-html="true">
+              <strong>越南越愛</strong> is a creative project and cultural IP brand born from a deep love for Vietnamese heritage blended with contemporary design thinking. Rooted in fine arts research, 3D character design, and the historical reconstruction of traditional Vietnamese attire across the Ly, Tran, Le, and Nguyen dynasties, the project brings traditional Vietnamese garments out of academic texts, reimagining them into vivid, relatable creations for younger audiences.
             </p>
             <div style="display:flex;gap:14px;flex-wrap:wrap;">
-              <a href="./rat.html" class="btn-pill btn-mint"><span class="norm-text">Meet THE RAT →</span><span class="err-text">⚠ Invalid</span></a>
-              <a href="./ox.html" class="btn-pill btn-pink"><span class="norm-text">Meet THE OX →</span><span class="err-text">⚠ Invalid</span></a>
-              <a href="./product.html" class="btn-pill btn-yellow"><span class="norm-text">Shop Goods</span><span class="err-text">⚠ Invalid</span></a>
+              <a href="./rat.html" class="btn-pill btn-mint"><span class="norm-text" data-i18n="meetRat">Meet THE RAT</span><span class="err-text">⚠ Invalid</span></a>
+              <a href="./ox.html" class="btn-pill btn-pink"><span class="norm-text" data-i18n="meetOx">Meet THE OX</span><span class="err-text">⚠ Invalid</span></a>
+              <a href="./product.html" class="btn-pill btn-yellow"><span class="norm-text" data-i18n="shopGoods">Shop Now</span><span class="err-text">⚠ Invalid</span></a>
             </div>
           </div>
         </div>
@@ -40,7 +40,7 @@
 
     <section class="character-wave-section" style="padding:84px 0 96px;">
       <div class="container">
-        <h2 class="section-heading white">CHARACTER INTRODUCE</h2>
+        <h2 class="section-heading white" data-i18n="charHeading">CHARACTER INTRODUCE</h2>
         <div class="character-cards-grid" id="jsCharacterCardsGrid"></div>
       </div>
     </section>
@@ -50,7 +50,7 @@
   <div class="login-modal-backdrop" id="loginModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="login-card-box">
       <button type="button" class="login-close-btn" id="closeLoginModal" aria-label="Close">×</button>
-      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;">Sign In or Register</h3>
+      <h3 id="loginModalTitle" class="section-heading pink" style="font-size:1.75rem;margin:0 0 18px;" data-i18n="loginTitle">Sign In or Register</h3>
       <form onsubmit="event.preventDefault(); alert('Signed in successfully!'); document.getElementById('loginModalBackdrop').classList.remove('is-open');" style="display:flex;flex-direction:column;gap:14px;">
         <select class="form-input-field" aria-label="Region">
           <option value="tw">臺灣 (Taiwan)</option>
@@ -58,8 +58,8 @@
           <option value="vn">Việt Nam (Vietnam)</option>
         </select>
         <input type="text" class="form-input-field" placeholder="Please enter your email or phone number" required />
-        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:#1E1E1E;border-color:#1E1E1E;color:#FFFFFF;border-radius:10px;">
-          <span class="norm-text">Continue</span>
+        <button type="submit" class="btn-pill btn-pink" style="width:100%;height:44px;background:var(--pink-deep);border-color:var(--pink-deep);color:#FFFFFF;border-radius:10px;">
+          <span class="norm-text" data-i18n="loginContinue">Continue</span>
           <span class="err-text">⚠ Invalid</span>
         </button>
       </form>
@@ -75,6 +75,9 @@
     </div>
   </div>
   <button type="button" class="back-to-top-fab" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">↑</button>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api-client.js"></script>
+  <script src="./js/cart.js"></script>
   <script src="./script.js"></script>
   <script src="./audio.js"></script>
 </body>

@@ -881,3 +881,103 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
   cursor: pointer;
 }
+
+
+/* ==================== LANGUAGE SWITCHER (EN | 繁中 | VI) ==================== */
+.lang-switcher-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--pink-focus-bg);
+  border: 1.5px solid #F6D5E2;
+}
+.lang-pill-btn {
+  border: none;
+  background: transparent;
+  color: #6B5B63;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.lang-pill-btn:hover { color: var(--pink-deep); }
+.lang-pill-btn.is-active {
+  background: var(--pink-deep);
+  color: #FFFFFF;
+}
+
+/* ==================== PRICING & QUOTATION PAGE ==================== */
+.pricing-hero-section { padding: 56px 0 76px; background: #FFFFFF; }
+.pricing-sub-lead {
+  text-align: center;
+  max-width: 760px;
+  margin: -14px auto 44px;
+  font-size: 20px;
+  color: var(--text-muted);
+}
+.pricing-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.pricing-tier-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 30px 26px;
+  border: 2px solid #F3E5EB;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.pricing-tier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(240, 111, 160, 0.14);
+}
+.pricing-tier-card.theme-mint { border-color: var(--mint); }
+.pricing-tier-card.theme-pink { border-color: var(--pink); background: #FFFBFD; }
+.pricing-tier-card.theme-yellow { border-color: var(--yellow); }
+.pricing-tier-tag {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pricing-tier-card.theme-mint .pricing-tier-tag,
+.pricing-tier-card.theme-mint .pricing-tier-price { color: var(--mint-deep); }
+.pricing-tier-card.theme-pink .pricing-tier-tag,
+.pricing-tier-card.theme-pink .pricing-tier-price { color: var(--pink-deep); }
+.pricing-tier-card.theme-yellow .pricing-tier-tag,
+.pricing-tier-card.theme-yellow .pricing-tier-price { color: var(--yellow-deep); }
+.pricing-tier-price {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 700;
+}
+.pricing-tier-desc { margin: 0; font-size: 20px; color: var(--text-muted); line-height: 1.55; }
+.pricing-tier-list {
+  margin: 4px 0 16px;
+  padding-left: 20px;
+  color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.7;
+  flex: 1;
+}
+.quote-form-wrap { max-width: 780px; margin: 0 auto; }
+.quote-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vnvy-checkout-form {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+@media (max-width: 900px) {
+  .pricing-grid-3, .quote-form-row { grid-template-columns: 1fr; }
+}
